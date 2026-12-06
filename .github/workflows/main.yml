@@ -51,6 +51,33 @@ jobs:
       - name: Copy web assets to Android
         run: npx cap copy android
 
+      - name: Generate app icons from logo.jpg
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          from PIL import Image
+
+          src = Path("logo.jpg")
+          res_root = Path("android/app/src/main/res")
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          with Image.open(src) as img:
+              rgb_img = img.convert("RGB")
+              for folder, px in sizes.items():
+                  target_dir = res_root / folder
+                  target_dir.mkdir(parents=True, exist_ok=True)
+                  resized = rgb_img.resize((px, px), Image.Resampling.LANCZOS)
+                  resized.save(target_dir / "ic_launcher.png", format="PNG")
+                  resized.save(target_dir / "ic_launcher_round.png", format="PNG")
+          print("App icons generated from logo.jpg")
+          EOF
+
       - name: Build Debug APK
         run: cd android && ./gradlew assembleDebug
 
