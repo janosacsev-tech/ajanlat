@@ -1241,19 +1241,47 @@
       if (prev && list.includes(prev)) sel.value = prev;
 
       const lapDiv = document.getElementById("ugyfelLapLista");
-      lapDiv.innerHTML = list.map(p => `
-        <div class="item-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong>${esc(p)}</strong>
-          <button type="button" class="mini-btn" style="background:var(--amber);" onclick="megnyitUgyfelAzAjanlatban(${JSON.stringify(p)})">Megnyit</button>
-        </div>
-      `).join("");
+      lapDiv.innerHTML = "";
+      list.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "item-card";
+        div.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px;";
+
+        const strong = document.createElement("strong");
+        strong.textContent = String(p || "");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini-btn";
+        btn.style.background = "var(--amber)";
+        btn.textContent = "Megnyit";
+        btn.addEventListener("click", () => megnyitUgyfelAzAjanlatban(String(p || "")));
+
+        div.appendChild(strong);
+        div.appendChild(btn);
+        lapDiv.appendChild(div);
+      });
     } catch (e) {}
   }
 
   async function megnyitUgyfelAzAjanlatban(nev) {
-    if (!nev) return;
-    valtTab("tab-ajanlat", document.querySelectorAll(".nav-btn")[0]);
-    await betoltProjekt(nev);
+    const tisztitottNev = String(nev || "").trim();
+    if (!tisztitottNev) {
+      showToast("Hiányzik az ügyfél neve.", true);
+      return;
+    }
+
+    const ajanlatBtn = document.querySelectorAll(".nav-btn")[0] || null;
+    valtTab("tab-ajanlat", ajanlatBtn);
+
+    const ugyfelInput = document.getElementById("ugyfelNev");
+    if (ugyfelInput) {
+      ugyfelInput.value = tisztitottNev;
+      mentDraft();
+    }
+
+    showToast(`Projekt betöltése: ${tisztitottNev}...`);
+    await betoltProjekt(tisztitottNev);
   }
 
   async function betoltProjekt(konkretNev = null) {
@@ -1746,28 +1774,75 @@
 
       const tr = document.createElement("tr");
       if (surgos) tr.className = "surgos-sor";
-      tr.innerHTML = `
-        <td><strong>${esc(sor.datum)}</strong><br><small style="color:#64748b;">${esc(sor.iktatoszam || "-")}</small></td>
-        <td>
-          <strong>${esc(sor.ugyfel)}</strong><br>
-          <small style="color:#475569;">${esc(sor.cim || "-")}</small><br>
-          <button type="button" class="mini-btn" style="background:var(--amber); margin-top:4px;" onclick="megnyitUgyfelAzAjanlatban(${JSON.stringify(sor.ugyfel)})">Megrendelő megnyitása</button>
-        </td>
-        <td><span class="mn-badge ${sor.lezarva ? 'mn-b-kesz' : (surgos ? 'mn-b-surgos' : 'mn-b-nyitott')}">${esc(sor.tipus)}</span></td>
-        <td>${statuszSelectHtml}</td>
-        <td>${varText}</td>
-        <td><div>${esc(sor.alairas || "Nincs")}</div><small style="color:#475569;">Anyag: ${esc(sor.anyagAllapot || "Tervezett")}</small></td>
-        <td>
-          <div class="mn-pipa-csoport">
-            <label><input type="checkbox" ${sor.szamlazva ? "checked" : ""} onchange="gyorsFrissites(${sor.rowNum}, 'szamlazva', this.checked)"> Számla</label>
-            <label><input type="checkbox" ${sor.fizetve ? "checked" : ""} onchange="gyorsFrissites(${sor.rowNum}, 'fizetve', this.checked)"> Fizetve</label>
-            <label><input type="checkbox" ${sor.lezarva ? "checked" : ""} onchange="gyorsFrissites(${sor.rowNum}, 'lezarva', this.checked)"> Zárva</label>
-          </div>
-        </td>
-        <td style="text-align:right; font-weight:700; white-space:nowrap;">${(Number(sor.osszeg) || 0).toLocaleString("hu-HU")} Ft</td>
-        <td><div>${esc(sor.megjegyzes || "-")}</div><div>${linkHtml}</div></td>
-        <td><button type="button" class="mini-btn" style="background:var(--red);" onclick="torolNaploSort(${sor.rowNum}, ${JSON.stringify(sor.ugyfel)})">Töröl</button></td>
+
+      const td1 = document.createElement("td");
+      td1.innerHTML = `<strong>${esc(sor.datum)}</strong><br><small style="color:#64748b;">${esc(sor.iktatoszam || "-")}</small>`;
+
+      const td2 = document.createElement("td");
+      const strongUgyfel = document.createElement("strong");
+      strongUgyfel.textContent = String(sor.ugyfel || "");
+      const cimSmall = document.createElement("small");
+      cimSmall.style.color = "#475569";
+      cimSmall.textContent = String(sor.cim || "-");
+      const megnyitBtn = document.createElement("button");
+      megnyitBtn.type = "button";
+      megnyitBtn.className = "mini-btn";
+      megnyitBtn.style.cssText = "background:var(--amber); margin-top:4px;";
+      megnyitBtn.textContent = "Megrendelő megnyitása";
+      megnyitBtn.addEventListener("click", () => megnyitUgyfelAzAjanlatban(String(sor.ugyfel || "")));
+      td2.appendChild(strongUgyfel);
+      td2.appendChild(document.createElement("br"));
+      td2.appendChild(cimSmall);
+      td2.appendChild(document.createElement("br"));
+      td2.appendChild(megnyitBtn);
+
+      const td3 = document.createElement("td");
+      td3.innerHTML = `<span class="mn-badge ${sor.lezarva ? 'mn-b-kesz' : (surgos ? 'mn-b-surgos' : 'mn-b-nyitott')}">${esc(sor.tipus)}</span>`;
+
+      const td4 = document.createElement("td");
+      td4.innerHTML = statuszSelectHtml;
+
+      const td5 = document.createElement("td");
+      td5.innerHTML = varText;
+
+      const td6 = document.createElement("td");
+      td6.innerHTML = `<div>${esc(sor.alairas || "Nincs")}</div><small style="color:#475569;">Anyag: ${esc(sor.anyagAllapot || "Tervezett")}</small>`;
+
+      const td7 = document.createElement("td");
+      td7.innerHTML = `
+        <div class="mn-pipa-csoport">
+          <label><input type="checkbox" ${sor.szamlazva ? "checked" : ""} onchange="gyorsFrissites(${sor.rowNum}, 'szamlazva', this.checked)"> Számla</label>
+          <label><input type="checkbox" ${sor.fizetve ? "checked" : ""} onchange="gyorsFrissites(${sor.rowNum}, 'fizetve', this.checked)"> Fizetve</label>
+          <label><input type="checkbox" ${sor.lezarva ? "checked" : ""} onchange="gyorsFrissites(${sor.rowNum}, 'lezarva', this.checked)"> Zárva</label>
+        </div>
       `;
+
+      const td8 = document.createElement("td");
+      td8.style.cssText = "text-align:right; font-weight:700; white-space:nowrap;";
+      td8.textContent = `${(Number(sor.osszeg) || 0).toLocaleString("hu-HU")} Ft`;
+
+      const td9 = document.createElement("td");
+      td9.innerHTML = `<div>${esc(sor.megjegyzes || "-")}</div><div>${linkHtml}</div>`;
+
+      const td10 = document.createElement("td");
+      const torolBtn = document.createElement("button");
+      torolBtn.type = "button";
+      torolBtn.className = "mini-btn";
+      torolBtn.style.background = "var(--red)";
+      torolBtn.textContent = "Töröl";
+      torolBtn.addEventListener("click", () => torolNaploSort(sor.rowNum, String(sor.ugyfel || "")));
+      td10.appendChild(torolBtn);
+
+      tr.appendChild(td1);
+      tr.appendChild(td2);
+      tr.appendChild(td3);
+      tr.appendChild(td4);
+      tr.appendChild(td5);
+      tr.appendChild(td6);
+      tr.appendChild(td7);
+      tr.appendChild(td8);
+      tr.appendChild(td9);
+      tr.appendChild(td10);
       tbody.appendChild(tr);
     });
   }
