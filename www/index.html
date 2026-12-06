@@ -42,7 +42,7 @@
       color: #fff; border-radius: 10px;
       padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .view { display: none; padding: 12px; max-width: 900px; margin: 0 auto; }
+    .view { display: none; padding: 12px; max-width: 1280px; margin: 0 auto; }
     .view.active { display: block; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
@@ -54,9 +54,10 @@
     .fg { margin-bottom: 11px; }
     .fg label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
     input, select, textarea {
-      width: 100%; min-height: 44px; padding: 10px 12px;
-      border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff; color: var(--ink);
+      width: 100%; min-height: 42px; padding: 9px 11px;
+      border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14.5px; background: #fff; color: var(--ink);
     }
+    input[type="checkbox"] { width: auto; min-height: auto; }
     input[readonly] { background: #f1f5f9; font-weight: 700; color: #475569; }
     textarea { min-height: 76px; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -83,7 +84,7 @@
     .item-edit-grid input { min-height: 38px; padding: 6px 8px; font-size: 13.5px; }
     .tsa-edit-box { display: grid; grid-template-columns: 1fr 110px auto auto; gap: 6px; align-items: center; margin-top: 8px; }
     .tsa-edit-box input { min-height: 38px; padding: 6px 8px; font-size: 13.5px; }
-    .mini-btn { border: none; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 800; color: #fff; cursor: pointer; }
+    .mini-btn { border: none; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 800; color: #fff; cursor: pointer; width: auto; }
     .sum-row { display: flex; justify-content: space-between; font-size: 13.5px; line-height: 1.8; }
     .sum-total { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 17px; font-weight: 900; }
     canvas.sig { width: 100%; max-width: 460px; height: 120px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; touch-action: none; }
@@ -101,6 +102,48 @@
     }
     .nav-btn { border: none; background: transparent; color: var(--muted); padding: 7px 2px; font-size: 10.5px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .nav-btn.active { color: var(--blue); background: #eff6ff; }
+
+    /* E.ON & Napló kiegészítő stílusok */
+    .eon-fazis-sel { width: auto; min-width: 72px; min-height: 36px; padding: 5px 8px; font-size: 13px; }
+    .mn-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .mn-kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+    .mn-kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .mn-kpi-val { font-size: 18px; font-weight: 900; margin-top: 3px; color: var(--ink); }
+    .mn-kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .mn-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; align-items: end; }
+    .mn-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .mn-filter-bar input, .mn-filter-bar select { width: auto; min-height: 38px; padding: 6px 10px; font-size: 13px; }
+    .mn-filter-bar input { flex: 1; min-width: 210px; }
+    .mn-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .mn-pill { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; width: auto; }
+    .mn-pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .mn-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .mn-table { width: 100%; border-collapse: collapse; min-width: 1060px; background: #fff; }
+    .mn-table th { background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; padding: 8px; text-align: left; white-space: nowrap; }
+    .mn-table td { padding: 8px; border-bottom: 1px solid #e2e8f0; font-size: 12.5px; vertical-align: middle; }
+    .mn-table tr.surgos-sor td { background: #fffbeb; }
+    .mn-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .mn-b-nyitott { background: #fef3c7; color: #92400e; }
+    .mn-b-kesz { background: #dcfce7; color: #166534; }
+    .mn-b-var { background: #e0f2fe; color: #075985; }
+    .mn-b-surgos { background: #fee2e2; color: #991b1b; }
+    .mn-pipa-csoport { display: inline-flex; gap: 6px; align-items: center; font-size: 11.5px; white-space: nowrap; }
+    .mn-pipa-csoport label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; margin: 0; font-weight: 600; }
+    .mn-auto-kartya { margin-top: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--blue); border-radius: 8px; padding: 11px 13px; }
+    .mn-auto-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 8px 0; font-size: 12.5px; }
+    .mn-auto-meta-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 10px; }
+    .mn-auto-meta-box span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .mn-auto-tetel-lista { margin: 6px 0 0 0; padding-left: 18px; font-size: 12px; color: #334155; max-height: 130px; overflow-y: auto; }
+    .mn-db-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .mn-db-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 11px 13px; }
+    .mn-db-box.kiemelt { background: #eff6ff; border-color: #93c5fd; }
+    .mn-db-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .mn-db-val { font-size: 18px; font-weight: 800; color: var(--ink); margin-top: 3px; }
+    .mn-db-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .mn-status-bar { margin-top: 10px; padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; display: none; }
+    .mn-status-ok { background: #dcfce7; color: #166534; display: block; }
+    .mn-status-err { background: #fee2e2; color: #991b1b; display: block; }
+
     @media (max-width: 520px) {
       .two-col { grid-template-columns: 1fr; }
       .tsa-edit-box { grid-template-columns: 1fr 1fr; }
@@ -204,74 +247,473 @@
     </div>
   </section>
 
-  <!-- 2. E.ON KALKULÁTOR (BŐVÍTETT BEÁLLÍTÁSOKKAL) -->
+  <!-- 2. E.ON KALKULÁTOR (eon_modul.html alapján) -->
   <section id="tab-eon" class="view">
     <div class="card">
-      <h3 style="margin:0 0 10px 0; color:#b45309;">⚡ E.ON Csatlakozó &amp; HFH Kalkulátor</h3>
-      <div class="two-col">
-        <div class="fg">
-          <label for="eonTipus">Csatlakozó típusa</label>
-          <select id="eonTipus" onchange="szamolEon()">
-            <option value="Légkábeles">Légkábeles</option>
+      <h2 style="color: #d97706; border-bottom: 2px solid #d97706; padding-bottom: 8px; margin-top: 0;">⚡ E.ON Csatlakozó és Teljesítmény Kalkulátor</h2>
+      <p style="font-size: 13.5px; color: #64748b; margin-top: -4px;">
+        Add meg a csatlakozó típusát, valamint külön a <strong>meglévő</strong> és az <strong>igényelt</strong> teljesítményt tarifánként.
+      </p>
+
+      <div style="background: #f8fafc; padding: 14px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <label for="csatlakozoTipus" style="font-weight: 700; font-size: 14px; color: #1e293b; margin: 0;">🔌 Csatlakozó típusa:</label>
+          <select id="csatlakozoTipus" onchange="szamolEonMatek()" style="width: auto; min-width: 170px;">
+            <option value="Légkábeles" selected>Légkábeles</option>
             <option value="Földkábeles">Földkábeles</option>
           </select>
+          <button type="button" onclick="szinkronizal3Fazist('nappali')" style="width:auto; padding:7px 11px; font-size:12px; background:#334155; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:700;">Igényelt Nappali L1 → L2, L3</button>
+          <button type="button" onclick="szinkronizal3Fazist('vezereolt')" style="width:auto; padding:7px 11px; font-size:12px; background:#334155; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:700;">Igényelt Vezérelt L1 → L2, L3</button>
+          <button type="button" onclick="szinkronizal3Fazist('hTarifa')" style="width:auto; padding:7px 11px; font-size:12px; background:#334155; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:700;">Igényelt H L1 → L2, L3</button>
         </div>
-        <div class="fg">
-          <label for="eonFazis">Fázisok száma</label>
-          <select id="eonFazis" onchange="szamolEon()">
-            <option value="3×1 fázis (3 fázis)">3×1 fázis (3 fázis)</option>
-            <option value="1 fázis">1 fázis</option>
-          </select>
+
+        <div style="margin-top: 12px; border-top: 1px solid #e2e8f0; padding-top: 10px; display: flex; align-items: center; gap: 8px;">
+          <input type="checkbox" id="csatlakozasDijas" onchange="szamolEonMatek()" style="width: 18px; height: 18px; cursor: pointer;">
+          <label for="csatlakozasDijas" style="font-size: 14px; cursor: pointer; font-weight: 700; margin: 0;">
+            Csatlakozási díj (+335 000 Ft + ÁFA = 425 450 Ft bruttó)
+          </label>
         </div>
       </div>
-      <div class="two-col">
-        <div class="fg"><label for="eonMeglevoA">Meglévő összes amper (A)</label><input type="number" id="eonMeglevoA" value="32" min="0" oninput="szamolEon()"></div>
-        <div class="fg"><label for="eonIgenyeltA">Igényelt összes amper (A)</label><input type="number" id="eonIgenyeltA" value="32" min="0" oninput="szamolEon()"></div>
+
+      <div class="two-col" style="margin-bottom: 16px;">
+        <!-- BAL: MEGLÉVŐ -->
+        <div style="background: #f8fafc; padding: 14px; border: 1px solid #cbd5e1; border-top: 4px solid #64748b; border-radius: 8px;">
+          <h3 style="margin-top: 0; font-size: 15px; color: #334155; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">📌 Meglévő teljesítmény</h3>
+
+          <div style="background: #fff; padding: 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb;">
+            <h4 style="margin: 0 0 8px 0; font-size: 13.5px; color: #2563eb;">🌞 Nappali (A1) – Meglévő</h4>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <div>
+                <label style="font-size: 11.5px;">Fázisok:</label>
+                <select id="meglevo_nappaliFazis" class="eon-fazis-sel" onchange="kezelFazisValtas('meglevo_nappali')">
+                  <option value="1" selected>1 Fázis</option>
+                  <option value="3">3 Fázis</option>
+                </select>
+              </div>
+              <div id="meglevo_nappali_1f_doboz">
+                <label style="font-size: 11.5px;">Amper (1 fázis):</label>
+                <select id="meglevo_nappali_1f_amper" class="eon-fazis-sel" onchange="szamolEonMatek()">
+                  <option value="0">0 A (Nincs)</option>
+                  <option value="10">1x10 A</option>
+                  <option value="16">1x16 A</option>
+                  <option value="20">1x20 A</option>
+                  <option value="25">1x25 A</option>
+                  <option value="32" selected>1x32 A</option>
+                  <option value="40">1x40 A</option>
+                  <option value="50">1x50 A</option>
+                </select>
+              </div>
+              <div id="meglevo_nappali_3f_doboz" style="display: none; gap: 6px; flex-wrap: wrap;">
+                <div><label style="font-size: 11.5px;">L1:</label><select id="meglevo_nappali_L1" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0">0 A</option><option value="10">10 A</option><option value="16" selected>16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option></select></div>
+                <div><label style="font-size: 11.5px;">L2:</label><select id="meglevo_nappali_L2" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0">0 A</option><option value="10">10 A</option><option value="16" selected>16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option></select></div>
+                <div><label style="font-size: 11.5px;">L3:</label><select id="meglevo_nappali_L3" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0">0 A</option><option value="10">10 A</option><option value="16" selected>16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option></select></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background: #fff; padding: 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #e2e8f0; border-left: 4px solid #334155;">
+            <h4 style="margin: 0 0 8px 0; font-size: 13.5px; color: #334155;">🌙 Vezérelt (B) – Meglévő</h4>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <div>
+                <label style="font-size: 11.5px;">Fázisok:</label>
+                <select id="meglevo_vezereoltFazis" class="eon-fazis-sel" onchange="kezelFazisValtas('meglevo_vezereolt')">
+                  <option value="1" selected>1 Fázis</option>
+                  <option value="3">3 Fázis</option>
+                </select>
+              </div>
+              <div id="meglevo_vezereolt_1f_doboz">
+                <label style="font-size: 11.5px;">Amper (1 fázis):</label>
+                <select id="meglevo_vezereolt_1f_amper" class="eon-fazis-sel" onchange="szamolEonMatek()">
+                  <option value="0" selected>0 A (Nincs)</option>
+                  <option value="10">1x10 A</option>
+                  <option value="16">1x16 A</option>
+                  <option value="20">1x20 A</option>
+                  <option value="25">1x25 A</option>
+                  <option value="32">1x32 A</option>
+                </select>
+              </div>
+              <div id="meglevo_vezereolt_3f_doboz" style="display: none; gap: 6px; flex-wrap: wrap;">
+                <div><label style="font-size: 11.5px;">L1:</label><select id="meglevo_vezereolt_L1" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option></select></div>
+                <div><label style="font-size: 11.5px;">L2:</label><select id="meglevo_vezereolt_L2" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option></select></div>
+                <div><label style="font-size: 11.5px;">L3:</label><select id="meglevo_vezereolt_L3" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option></select></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background: #fff; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a;">
+            <h4 style="margin: 0 0 8px 0; font-size: 13.5px; color: #16a34a;">❄️ H-Tarifa – Meglévő</h4>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <div>
+                <label style="font-size: 11.5px;">Fázisok:</label>
+                <select id="meglevo_hTarifaFazis" class="eon-fazis-sel" onchange="kezelFazisValtas('meglevo_hTarifa')">
+                  <option value="1" selected>1 Fázis</option>
+                  <option value="3">3 Fázis</option>
+                </select>
+              </div>
+              <div id="meglevo_hTarifa_1f_doboz">
+                <label style="font-size: 11.5px;">Amper (1 fázis):</label>
+                <select id="meglevo_hTarifa_1f_amper" class="eon-fazis-sel" onchange="szamolEonMatek()">
+                  <option value="0" selected>0 A (Nincs)</option>
+                  <option value="16">1x16 A</option>
+                  <option value="25">1x25 A</option>
+                  <option value="32">1x32 A</option>
+                </select>
+              </div>
+              <div id="meglevo_hTarifa_3f_doboz" style="display: none; gap: 6px; flex-wrap: wrap;">
+                <div><label style="font-size: 11.5px;">L1:</label><select id="meglevo_hTarifa_L1" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option></select></div>
+                <div><label style="font-size: 11.5px;">L2:</label><select id="meglevo_hTarifa_L2" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option></select></div>
+                <div><label style="font-size: 11.5px;">L3:</label><select id="meglevo_hTarifa_L3" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option></select></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- JOBB: IGÉNYELT -->
+        <div style="background: #fff; padding: 14px; border: 1px solid #cbd5e1; border-top: 4px solid #d97706; border-radius: 8px;">
+          <h3 style="margin-top: 0; font-size: 15px; color: #b45309; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">🚀 Igényelt (új) teljesítmény</h3>
+
+          <div style="background: #fdfefe; padding: 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb;">
+            <h4 style="margin: 0 0 8px 0; font-size: 13.5px; color: #2563eb;">🌞 Nappali (A1) – Igényelt</h4>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <div>
+                <label style="font-size: 11.5px;">Fázisok:</label>
+                <select id="nappaliFazis" class="eon-fazis-sel" onchange="kezelFazisValtas('nappali')">
+                  <option value="1">1 Fázis</option>
+                  <option value="3" selected>3 Fázis</option>
+                </select>
+              </div>
+              <div id="nappali_1f_doboz" style="display: none;">
+                <label style="font-size: 11.5px;">Amper (1 fázis):</label>
+                <select id="nappali_1f_amper" class="eon-fazis-sel" onchange="szamolEonMatek()">
+                  <option value="0">0 A (Nem kér)</option>
+                  <option value="16">1x16 A</option>
+                  <option value="25">1x25 A</option>
+                  <option value="32" selected>1x32 A</option>
+                  <option value="40">1x40 A</option>
+                  <option value="50">1x50 A</option>
+                  <option value="kesobb">Később választom</option>
+                </select>
+              </div>
+              <div id="nappali_3f_doboz" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <div><label style="font-size: 11.5px;">L1:</label><select id="nappali_L1" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0">0 A</option><option value="10">10 A</option><option value="16" selected>16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option><option value="kesobb">Később</option></select></div>
+                <div><label style="font-size: 11.5px;">L2:</label><select id="nappali_L2" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0">0 A</option><option value="10">10 A</option><option value="16" selected>16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option><option value="kesobb">Később</option></select></div>
+                <div><label style="font-size: 11.5px;">L3:</label><select id="nappali_L3" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0">0 A</option><option value="10">10 A</option><option value="16" selected>16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option><option value="kesobb">Később</option></select></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background: #fdfefe; padding: 10px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #e2e8f0; border-left: 4px solid #334155;">
+            <h4 style="margin: 0 0 8px 0; font-size: 13.5px; color: #334155;">🌙 Vezérelt (B) – Igényelt</h4>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <div>
+                <label style="font-size: 11.5px;">Fázisok:</label>
+                <select id="vezereoltFazis" class="eon-fazis-sel" onchange="kezelFazisValtas('vezereolt')">
+                  <option value="1">1 Fázis</option>
+                  <option value="3" selected>3 Fázis</option>
+                </select>
+              </div>
+              <div id="vezereolt_1f_doboz" style="display: none;">
+                <label style="font-size: 11.5px;">Amper (1 fázis):</label>
+                <select id="vezereolt_1f_amper" class="eon-fazis-sel" onchange="szamolEonMatek()">
+                  <option value="0" selected>0 A (Nem kér)</option>
+                  <option value="16">1x16 A</option>
+                  <option value="25">1x25 A</option>
+                  <option value="32">1x32 A</option>
+                  <option value="kesobb">Később választom</option>
+                </select>
+              </div>
+              <div id="vezereolt_3f_doboz" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <div><label style="font-size: 11.5px;">L1:</label><select id="vezereolt_L1" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option><option value="kesobb">Később</option></select></div>
+                <div><label style="font-size: 11.5px;">L2:</label><select id="vezereolt_L2" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option><option value="kesobb">Később</option></select></div>
+                <div><label style="font-size: 11.5px;">L3:</label><select id="vezereolt_L3" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option><option value="kesobb">Később</option></select></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background: #fdfefe; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; border-left: 4px solid #16a34a;">
+            <h4 style="margin: 0 0 8px 0; font-size: 13.5px; color: #16a34a;">❄️ H-Tarifa – Igényelt</h4>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <div>
+                <label style="font-size: 11.5px;">Fázisok:</label>
+                <select id="hTarifaFazis" class="eon-fazis-sel" onchange="kezelFazisValtas('hTarifa')">
+                  <option value="1">1 Fázis</option>
+                  <option value="3" selected>3 Fázis</option>
+                </select>
+              </div>
+              <div id="hTarifa_1f_doboz" style="display: none;">
+                <label style="font-size: 11.5px;">Amper (1 fázis):</label>
+                <select id="hTarifa_1f_amper" class="eon-fazis-sel" onchange="szamolEonMatek()">
+                  <option value="0" selected>0 A (Nem kér)</option>
+                  <option value="16">1x16 A</option>
+                  <option value="25">1x25 A</option>
+                  <option value="32">1x32 A</option>
+                  <option value="kesobb">Később választom</option>
+                </select>
+              </div>
+              <div id="hTarifa_3f_doboz" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <div><label style="font-size: 11.5px;">L1:</label><select id="hTarifa_L1" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option><option value="kesobb">Később</option></select></div>
+                <div><label style="font-size: 11.5px;">L2:</label><select id="hTarifa_L2" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option><option value="kesobb">Később</option></select></div>
+                <div><label style="font-size: 11.5px;">L3:</label><select id="hTarifa_L3" class="eon-fazis-sel" onchange="szamolEonMatek()"><option value="0" selected>0 A</option><option value="10">10 A</option><option value="16">16 A</option><option value="20">20 A</option><option value="25">25 A</option><option value="32">32 A</option><option value="40">40 A</option><option value="kesobb">Később</option></select></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="two-col">
-        <div class="fg"><label for="eonDvdKeret">Díjmentes keret (A)</label><input type="number" id="eonDvdKeret" value="32" min="0" oninput="szamolEon()"></div>
-        <div class="fg"><label for="eonHfhAr">HFH egységár (Ft/A)</label><input type="number" id="eonHfhAr" value="4953" min="0" oninput="szamolEon()"></div>
+
+      <div style="background: #eff6ff; border-left: 5px solid #2563eb; padding: 14px; border-radius: 8px; margin-bottom: 16px;">
+        <h4 style="margin: 0 0 8px 0; font-size: 13.5px; text-transform: uppercase; color: #1e293b;">📊 Számítási Összegzés és Eredmény</h4>
+        <div style="font-size: 13.5px; line-height: 1.75;">
+          <div>Meglévő konfiguráció: <strong id="szovegesMeglevoTeljesitmeny">-</strong></div>
+          <div>Igényelt konfiguráció: <strong id="szovegesTeljesitmeny">-</strong></div>
+          <div id="csatlakozasStatusz" style="color: #d97706; font-weight: bold; display: none; margin: 4px 0;">✅ Csatlakozási díj (+335 000 Ft + ÁFA = 425 450 Ft bruttó)</div>
+          <hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 8px 0;">
+          <div>Meglévő összes teljesítmény: <strong id="meglevoAmperMezo">0</strong> Amper</div>
+          <div>Összes igényelt teljesítmény: <strong id="osszesAmperMezo">0</strong> Amper</div>
+          <div>Teljesítménynövekmény (Igényelt − Meglévő): <strong id="bovitesiAmperMezo">0</strong> Amper</div>
+          <div>Alanyi / meglévő díjmentes keret: <strong id="kedvezmenyAmperMezo">32</strong> Amper</div>
+          <div>Fizetendő HFH különbözet (4 953 Ft / A): <strong id="fizetendoAmperMezo">0</strong> Amper</div>
+          <div style="font-size: 16px; margin-top: 8px; background: #fef2f2; padding: 10px 12px; border-radius: 6px; border: 1px solid #fecaca;">
+            <span style="color: #991b1b; font-weight: bold;">Fizetendő E.ON / HFH hozzájárulás:</span>
+            <strong id="hfhVegosszeg" style="color: #dc2626; font-size: 20px; font-weight: 900;">0 Ft</strong>
+          </div>
+        </div>
       </div>
-      <div class="fg">
-        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-          <input type="checkbox" id="eonCsatDij" onchange="szamolEon()" style="width:18px; height:18px; min-height:auto;">
-          <span>Csatlakozási alapdíj hozzáadása</span>
-        </label>
-      </div>
-      <div class="two-col">
-        <div class="fg"><label for="eonCsatDijOsszeg">Csatlakozási díj összege (Ft)</label><input type="number" id="eonCsatDijOsszeg" value="425450" min="0" oninput="szamolEon()"></div>
-        <div class="fg"><label for="eonMegjegyzes">Mérőhely / csatlakozás megjegyzés</label><input type="text" id="eonMegjegyzes" placeholder="Pl.: szabványosítás, szekrény..."></div>
-      </div>
-      <div style="background:#eff6ff; padding:12px; border-radius:10px; margin-bottom:12px; font-size:13.5px; line-height:1.7;">
-        <div>Bővítés: <strong id="eonBovites">0</strong> A • Díjmentes keret: <strong id="eonKeret">32</strong> A</div>
-        <div>Fizetendő HFH: <strong id="eonFizAmp">0</strong> A (<span id="eonHfhOsszeg">0 Ft</span>)</div>
-        <div style="font-size:16px; font-weight:900; color:#dc2626; margin-top:4px;">E.ON fizetendő: <span id="eonVeg">0 Ft</span></div>
-      </div>
-      <button type="button" class="btn btn-green" onclick="eonKosarba()">+ Hozzáadás az árajánlathoz</button>
+
+      <button type="button" class="btn btn-green" onclick="hozzaadEonAzArajanlathoz()">🎯 Hozzáadás az árajánlat anyaglistájához</button>
     </div>
   </section>
 
-  <!-- 3. NAPLÓ -->
+  <!-- 3. NAPLÓ (munka_naplo.html alapján) -->
   <section id="tab-naplo" class="view">
     <div class="card">
-      <div class="card-title"><span>Munka- és Jegyzőkönyvnapló</span><button type="button" class="mini-btn" style="background:var(--blue);" onclick="betoltNaplo()">Frissít</button></div>
-      <div class="fg"><label for="naploUgyfel">Ügyfél</label><input type="text" id="naploUgyfel" placeholder="Ügyfél neve"></div>
-      <div class="two-col">
-        <div class="fg"><label for="naploDatum">Dátum</label><input type="date" id="naploDatum"></div>
-        <div class="fg"><label for="naploOsszeg">Összeg (Ft)</label><input type="number" id="naploOsszeg" value="0"></div>
+      <div class="card-title">
+        <span>Munka- és Jegyzőkönyvnapló</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="mini-btn" style="background:#475569;" onclick="exportNaploCsv()">CSV</button>
+          <button type="button" class="mini-btn" style="background:var(--blue);" onclick="betoltNaploEsUgyfelek(true)">Frissít</button>
+        </div>
       </div>
-      <div class="fg"><label for="naploStatusz">Státusz</label>
-        <select id="naploStatusz">
-          <option value="Felmérve">Felmérve</option>
-          <option value="Ajánlat kiküldve">Ajánlat kiküldve</option>
-          <option value="Aláírva / Megrendelve">Aláírva / Megrendelve</option>
-          <option value="Folyamatban">Folyamatban</option>
-          <option value="Elkészült">Elkészült</option>
+
+      <div class="mn-kpi-grid">
+        <div class="mn-kpi-card">
+          <div class="mn-kpi-label">Nyitott / folyamatban</div>
+          <div class="mn-kpi-val" id="kpiNyitott">0 db</div>
+          <div class="mn-kpi-sub">Lezárás előtt álló munka</div>
+        </div>
+        <div class="mn-kpi-card">
+          <div class="mn-kpi-label">Kiszámlázva / lezárva</div>
+          <div class="mn-kpi-val" id="kpiLezart">0 db</div>
+          <div class="mn-kpi-sub">Teljesen rendezett tételek</div>
+        </div>
+        <div class="mn-kpi-card">
+          <div class="mn-kpi-label">Aktuális havi összeg</div>
+          <div class="mn-kpi-val" id="kpiHaviOsszeg">0 Ft</div>
+          <div class="mn-kpi-sub" id="kpiHonapNev">Aktuális hónap</div>
+        </div>
+        <div class="mn-kpi-card">
+          <div class="mn-kpi-label">Fizetésre / számlázásra vár</div>
+          <div class="mn-kpi-val" id="kpiNyitottOsszeg">0 Ft</div>
+          <div class="mn-kpi-sub">Még nem kifizetett tételek</div>
+        </div>
+      </div>
+
+      <div class="mn-filter-bar">
+        <input type="text" id="keresoInput" placeholder="Keresés név, cím/hrsz., iktatószám vagy megjegyzés alapján..." oninput="szurEsKirajzol()">
+        <select id="szuroTipus" onchange="szurEsKirajzol()">
+          <option value="">Minden típus</option>
+          <option value="Mérőhely">Mérőhely</option>
+          <option value="Teljesítménybővítés">Teljesítménybővítés</option>
+          <option value="Zárópecsét-bontás">Zárópecsét-bontás</option>
+          <option value="VBF">VBF</option>
+          <option value="Földelés">Földelés</option>
+          <option value="Egyéb">Egyéb</option>
         </select>
+        <select id="szuroAllapot" onchange="szurEsKirajzol()">
+          <option value="mind">Minden tétel</option>
+          <option value="nyitott">Csak nyitott / nem kifizetett</option>
+          <option value="varakozik">Csak várakozó tételek</option>
+          <option value="lezart">Csak lezárt / kifizetett</option>
+        </select>
+        <button type="button" class="mini-btn" style="background:#475569;" onclick="szurokTorlese()">Szűrők törlése</button>
       </div>
-      <button type="button" class="btn btn-green" onclick="mentNaploSor()">+ Naplóbejegyzés mentése</button>
+
+      <div class="mn-pills">
+        <button type="button" class="mn-pill active" id="pill-mind" onclick="gyorsAllapotSzuro('mind', this)">Mind</button>
+        <button type="button" class="mn-pill" id="pill-nyitott" onclick="gyorsAllapotSzuro('nyitott', this)">Nyitott / Fizetetlen</button>
+        <button type="button" class="mn-pill" id="pill-varakozik" onclick="gyorsAllapotSzuro('varakozik', this)">Várakozó tételek</button>
+        <button type="button" class="mn-pill" id="pill-surgos" onclick="gyorsAllapotSzuro('surgos', this)">7+ napja álló</button>
+        <button type="button" class="mn-pill" id="pill-lezart" onclick="gyorsAllapotSzuro('lezart', this)">Lezárt</button>
+      </div>
+
+      <div class="mn-table-wrap">
+        <table class="mn-table">
+          <thead>
+            <tr>
+              <th>Dátum / Ikt.</th>
+              <th>Ügyfél &amp; Cím / hrsz.</th>
+              <th>Típus</th>
+              <th>Státusz</th>
+              <th>Várakozás / Állás</th>
+              <th>Aláírás &amp; Anyag</th>
+              <th>Pénzügy / Pipák</th>
+              <th style="text-align:right;">Összeg</th>
+              <th>Megjegyzés / Link</th>
+              <th>Művelet</th>
+            </tr>
+          </thead>
+          <tbody id="naploTbody">
+            <tr><td colspan="10" style="text-align:center; color:#64748b; padding:16px;">Napló betöltése...</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    <div id="naploLista"></div>
+
+    <div class="card">
+      <div class="card-title"><span>Új naplóbejegyzés rögzítése</span></div>
+      <form id="ujNaploForm" onsubmit="mentUjBejegyzes(event)">
+        <div class="mn-form-grid">
+          <div class="fg">
+            <label for="fDatum">Dátum</label>
+            <input type="date" id="fDatum" required>
+          </div>
+          <div class="fg">
+            <label for="fIktato">Iktatószám</label>
+            <input type="text" id="fIktato" placeholder="Pl. 2026-1206-1330">
+          </div>
+          <div class="fg">
+            <label for="fSablon">Gyors sablon</label>
+            <select id="fSablon" onchange="alkalmazSablont()">
+              <option value="">-- Egyedi --</option>
+              <option value="merohely">Mérőhely kialakítás</option>
+              <option value="bovites">Teljesítménybővítés (1f -&gt; 3f)</option>
+              <option value="zaropecset">Zárópecsét-bontás</option>
+              <option value="vbf">VBF felülvizsgálat</option>
+              <option value="foldeles">Földelési ellenállás mérés</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="fTipus">Típus</label>
+            <select id="fTipus">
+              <option value="Mérőhely">Mérőhely</option>
+              <option value="Teljesítménybővítés">Teljesítménybővítés</option>
+              <option value="Zárópecsét-bontás">Zárópecsét-bontás</option>
+              <option value="VBF">VBF</option>
+              <option value="Földelés">Földelés</option>
+              <option value="Egyéb">Egyéb</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="fUgyfel">Ügyfél neve (mentett árajánlatokból)</label>
+            <select id="fUgyfel" onchange="kezelesUgyfelValtas()" required>
+              <option value="">-- Betöltés... --</option>
+            </select>
+          </div>
+          <div class="fg" id="fEgyediUgyfelDoboz" style="display:none;">
+            <label for="fEgyediUgyfel">Egyedi ügyfél / projekt neve</label>
+            <input type="text" id="fEgyediUgyfel" placeholder="Add meg az ügyfél nevét">
+          </div>
+          <div class="fg">
+            <label for="fCim">Cím / hrsz.</label>
+            <input type="text" id="fCim" placeholder="Pl. 2500 Esztergom, ...">
+          </div>
+          <div class="fg">
+            <label for="fStatusz">Státusz</label>
+            <select id="fStatusz">
+              <option value="Felmérve">Felmérve</option>
+              <option value="Ajánlat elkészült">Ajánlat elkészült</option>
+              <option value="Ajánlat kiküldve">Ajánlat kiküldve</option>
+              <option value="Ügyfél megnézte">Ügyfél megnézte</option>
+              <option value="Aláírva">Aláírva</option>
+              <option value="Ajánlat lejárt">Ajánlat lejárt</option>
+              <option value="Igény beadva">Igény beadva</option>
+              <option value="Kivitelezve">Kivitelezve</option>
+              <option value="Jegyzőkönyv kész">Jegyzőkönyv kész</option>
+              <option value="Lezárva">Lezárva</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="fVarakozik">Mire vár?</label>
+            <select id="fVarakozik">
+              <option value="-">Nincs várakozás</option>
+              <option value="E.ON szerződésre">E.ON szerződésre</option>
+              <option value="Ügyfél aláírásra">Ügyfél aláírásra</option>
+              <option value="Anyagbeszerzésre">Anyagbeszerzésre</option>
+              <option value="Fagymentes időre (+5°C)">Fagymentes időre (+5°C)</option>
+              <option value="Szolgáltatói átvételre">Szolgáltatói átvételre</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="fAlairas">Aláírás állapota</label>
+            <select id="fAlairas">
+              <option value="Nincs">Nincs</option>
+              <option value="Vállalkozó aláírta">Vállalkozó aláírta</option>
+              <option value="Kétoldalúan aláírva">Kétoldalúan aláírva</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="fAnyagAllapot">Anyag státusz</label>
+            <select id="fAnyagAllapot">
+              <option value="Tervezett">Tervezett</option>
+              <option value="Megrendelve">Megrendelve</option>
+              <option value="Kéznél van">Kéznél van</option>
+              <option value="Nem szükséges">Nem szükséges</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="fOsszeg">Összeg (Ft)</label>
+            <input type="number" id="fOsszeg" min="0" step="1" value="0">
+          </div>
+          <div class="fg">
+            <label for="fLink">PDF / Dokumentum link</label>
+            <input type="url" id="fLink" placeholder="https://drive.google.com/...">
+          </div>
+          <div class="fg">
+            <label for="fMegjegyzes">Emlékeztető / megjegyzés</label>
+            <input type="text" id="fMegjegyzes" placeholder="Pl. Hétfőn visszahívni...">
+          </div>
+          <div class="fg">
+            <button type="submit" class="btn btn-green">Rögzítés a naplóba</button>
+          </div>
+        </div>
+
+        <div id="kivalasztottUgyfelKartya" class="mn-auto-kartya" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong id="autoUgyfelCim">Megrendelő adatai</strong>
+            <span id="autoUgyfelAllapot" style="font-size:12px; color:#475569;"></span>
+          </div>
+          <div class="mn-auto-meta-grid">
+            <div class="mn-auto-meta-box"><span>Anyagösszeg</span><strong id="autoAnyagOsszeg">0 Ft</strong></div>
+            <div class="mn-auto-meta-box"><span>Munkadíj</span><strong id="autoMunkadijOsszeg">0 Ft</strong></div>
+            <div class="mn-auto-meta-box"><span>Projekt végösszeg</span><strong id="autoVegosszeg">0 Ft</strong></div>
+            <div class="mn-auto-meta-box"><span>Tételek száma</span><strong id="autoTetelDb">0 db</strong></div>
+          </div>
+          <div id="autoMegjegyzesSor" style="font-size:12.5px; color:#1e293b; margin-bottom:4px;"></div>
+          <ul id="autoTetelLista" class="mn-auto-tetel-lista"></ul>
+        </div>
+      </form>
+      <div id="naploStatus" class="mn-status-bar"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Adatbázis összesítés (mentett ügyfelek / projektek)</span></div>
+      <div class="mn-db-grid">
+        <div class="mn-db-box">
+          <div class="mn-db-label">Összesített anyagösszeg</div>
+          <div class="mn-db-val" id="dbAnyagOsszeg">0 Ft</div>
+          <div class="mn-db-sub" id="dbProjektSzam">0 db projektből számolva</div>
+        </div>
+        <div class="mn-db-box">
+          <div class="mn-db-label">Összesített munkadíj</div>
+          <div class="mn-db-val" id="dbMunkadijOsszeg">0 Ft</div>
+          <div class="mn-db-sub">Rögzített munkadíjak összege</div>
+        </div>
+        <div class="mn-db-box kiemelt">
+          <div class="mn-db-label">Adatbázis végösszeg</div>
+          <div class="mn-db-val" id="dbVegosszeg">0 Ft</div>
+          <div class="mn-db-sub">Anyag + munkadíj összesen</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 4. ÜGYFELEK -->
@@ -337,10 +779,27 @@
 <script>
   const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbyCKihUKCgm-CRvOeyR_mWEKYM1bWD648gK6kx_iiPjVkeH7v03NB_SUkEtb6ZwHJlv/exec";
   const DRAFT_KEY = "android_mester_draft_v1";
+
   let kosar = [];
   let aktualisAnyagok = [];
   let torzsadatElemek = [];
+  let naploAdatok = [];
+  let projektCache = {};
+  let utolsoSzurtLista = [];
   let sigCanvas, sigCtx, drawing = false, signed = false;
+
+  const STATUSZ_OPCIOK = [
+    "Felmérve",
+    "Ajánlat elkészült",
+    "Ajánlat kiküldve",
+    "Ügyfél megnézte",
+    "Aláírva",
+    "Ajánlat lejárt",
+    "Igény beadva",
+    "Kivitelezve",
+    "Jegyzőkönyv kész",
+    "Lezárva"
+  ];
 
   async function gasCall(action, params = {}) {
     const res = await fetch(GAS_EXEC_URL, {
@@ -354,7 +813,7 @@
   }
 
   function esc(s) {
-    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
   function showToast(msg, isErr = false) {
@@ -365,8 +824,32 @@
     el.innerText = msg;
   }
 
+  function naploUzenet(szoveg, hiba = false) {
+    const el = document.getElementById("naploStatus");
+    if (!el) return;
+    el.className = "mn-status-bar " + (hiba ? "mn-status-err" : "mn-status-ok");
+    el.innerText = szoveg;
+  }
+
+  function frissitDatumEsIktato() {
+    const ma = new Date();
+    const yyyy = ma.getFullYear();
+    const mm = String(ma.getMonth() + 1).padStart(2, "0");
+    const dd = String(ma.getDate()).padStart(2, "0");
+    const hh = String(ma.getHours()).padStart(2, "0");
+    const min = String(ma.getMinutes()).padStart(2, "0");
+
+    const dEl = document.getElementById("fDatum");
+    const iEl = document.getElementById("fIktato");
+    const hEl = document.getElementById("kpiHonapNev");
+    if (dEl) dEl.value = `${yyyy}-${mm}-${dd}`;
+    if (iEl) iEl.value = `${yyyy}-${mm}${dd}-${hh}${min}`;
+    if (hEl) hEl.innerText = `${yyyy}. ${mm}. hónap`;
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("naploDatum").value = new Date().toISOString().slice(0, 10);
+    frissitDatumEsIktato();
+
     sigCanvas = document.getElementById("sigCanvas");
     sigCtx = sigCanvas.getContext("2d");
     sigCtx.lineWidth = 2.5;
@@ -383,7 +866,10 @@
 
     visszatoltDraft();
     renderKosar();
-    szamolEon();
+
+    ["meglevo_nappali", "meglevo_vezereolt", "meglevo_hTarifa", "nappali", "vezereolt", "hTarifa"].forEach(kezelFazisValtas);
+    szamolEonMatek();
+
     betoltKategoriak();
     betoltProjektek();
   });
@@ -397,13 +883,18 @@
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     document.getElementById(id).classList.add("active");
-    if (btn) btn.classList.add("active");
-    document.getElementById("stickyBar").classList.toggle("visible", id === "tab-ajanlat");
-    if (id === "tab-naplo") betoltNaplo();
-    if (id === "tab-ugyfelek") betoltProjektek();
-    if (id === "tab-torzsadat") {
-      betoltKategoriak().then(() => betoltTorzsadatLista());
+    if (btn) {
+      btn.classList.add("active");
+    } else {
+      const idxMap = { "tab-ajanlat": 0, "tab-eon": 1, "tab-naplo": 2, "tab-ugyfelek": 3, "tab-torzsadat": 4 };
+      const navBtns = document.querySelectorAll(".nav-btn");
+      if (idxMap[id] !== undefined && navBtns[idxMap[id]]) navBtns[idxMap[id]].classList.add("active");
     }
+    document.getElementById("stickyBar").classList.toggle("visible", id === "tab-ajanlat");
+    if (id === "tab-naplo") betoltNaploEsUgyfelek(false);
+    if (id === "tab-ugyfelek") betoltProjektek();
+    if (id === "tab-torzsadat") betoltKategoriak().then(() => betoltTorzsadatLista());
+    if (id === "tab-eon") szamolEonMatek();
   }
 
   function mentDraft() {
@@ -471,7 +962,7 @@
           o.value = c; o.text = c;
           sel.appendChild(o);
         });
-        if (prev) sel.value = prev;
+        if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
       });
     } catch (e) { showToast("Kategória hiba: " + e.message, true); }
   }
@@ -576,107 +1067,241 @@
     document.getElementById("stickyVeg").innerText = veg.toLocaleString("hu-HU");
   }
 
-  function szamolEon() {
-    const megA = Math.max(0, Number(document.getElementById("eonMeglevoA").value) || 0);
-    const igA = Math.max(0, Number(document.getElementById("eonIgenyeltA").value) || 0);
-    const dvdKeretInput = Math.max(0, Number(document.getElementById("eonDvdKeret").value) || 0);
-    const hfhAr = Math.max(0, Number(document.getElementById("eonHfhAr").value) || 0);
-    const csatOsszeg = Math.max(0, Number(document.getElementById("eonCsatDijOsszeg").value) || 0);
-    const bov = Math.max(0, igA - megA);
-    const keret = Math.max(dvdKeretInput, megA);
-    const fizAmp = Math.max(0, igA - keret);
-    const hfh = fizAmp * hfhAr;
-    const csat = document.getElementById("eonCsatDij").checked ? csatOsszeg : 0;
+  /* E.ON MODUL FÜGGVÉNYEK */
+  function szinkronizal3Fazist(prefix) {
+    const fazisEl = document.getElementById(`${prefix}Fazis`);
+    if (fazisEl && fazisEl.value !== "3") {
+      fazisEl.value = "3";
+      kezelFazisValtas(prefix);
+    }
+    const l1 = document.getElementById(`${prefix}_L1`);
+    const l2 = document.getElementById(`${prefix}_L2`);
+    const l3 = document.getElementById(`${prefix}_L3`);
+    if (l1 && l2 && l3) {
+      l2.value = l1.value;
+      l3.value = l1.value;
+      szamolEonMatek();
+    }
+  }
 
-    document.getElementById("eonBovites").innerText = bov;
-    document.getElementById("eonKeret").innerText = keret;
-    document.getElementById("eonFizAmp").innerText = fizAmp;
-    document.getElementById("eonHfhOsszeg").innerText = hfh.toLocaleString("hu-HU") + " Ft";
-    document.getElementById("eonVeg").innerText = (hfh + csat).toLocaleString("hu-HU") + " Ft";
+  function kezelFazisValtas(prefix) {
+    const elFazis = document.getElementById(`${prefix}Fazis`);
+    if (!elFazis) return;
+    const fSzam = elFazis.value;
+    const doboz1f = document.getElementById(`${prefix}_1f_doboz`);
+    const doboz3f = document.getElementById(`${prefix}_3f_doboz`);
+    if (fSzam === "1") {
+      if (doboz1f) doboz1f.style.display = "block";
+      if (doboz3f) doboz3f.style.display = "none";
+    } else {
+      if (doboz1f) doboz1f.style.display = "none";
+      if (doboz3f) doboz3f.style.display = "flex";
+    }
+    szamolEonMatek();
+  }
 
-    window._eonCalc = {
-      tipus: document.getElementById("eonTipus").value,
-      fazis: document.getElementById("eonFazis").value,
-      megjegyzes: (document.getElementById("eonMegjegyzes").value || "").trim(),
-      megA, igA, bov, keret, fizAmp, hfhAr, hfh, csat
+  function kiertekelTarifa(prefix) {
+    const elFazis = document.getElementById(`${prefix}Fazis`);
+    const fSzam = elFazis ? elFazis.value : "1";
+    if (fSzam === "1") {
+      const el1f = document.getElementById(`${prefix}_1f_amper`);
+      if (!el1f) return { amperErtek: 0, leiras: "" };
+      const val = el1f.value;
+      if (val === "kesobb" || val === "0") return { amperErtek: 0, leiras: val === "kesobb" ? "1 Fázis (Később)" : "" };
+      const amp = parseInt(val, 10) || 0;
+      return { amperErtek: amp, leiras: `1x${amp}A` };
+    } else {
+      const elL1 = document.getElementById(`${prefix}_L1`);
+      const elL2 = document.getElementById(`${prefix}_L2`);
+      const elL3 = document.getElementById(`${prefix}_L3`);
+      if (!elL1 || !elL2 || !elL3) return { amperErtek: 0, leiras: "" };
+      const v1 = elL1.value, v2 = elL2.value, v3 = elL3.value;
+      const reszLeirasok = [];
+      let tAmp = 0;
+      if (v1 !== "kesobb" && parseInt(v1, 10) > 0) { reszLeirasok.push(`L1:${v1}A`); tAmp += parseInt(v1, 10); }
+      if (v2 !== "kesobb" && parseInt(v2, 10) > 0) { reszLeirasok.push(`L2:${v2}A`); tAmp += parseInt(v2, 10); }
+      if (v3 !== "kesobb" && parseInt(v3, 10) > 0) { reszLeirasok.push(`L3:${v3}A`); tAmp += parseInt(v3, 10); }
+      if (reszLeirasok.length === 0) return { amperErtek: 0, leiras: "" };
+      return { amperErtek: tAmp, leiras: `3 Fázis (${reszLeirasok.join(",")})` };
+    }
+  }
+
+  function szamolEonMatek() {
+    const meglevoAdatok = {
+      nappali: kiertekelTarifa("meglevo_nappali"),
+      vezereolt: kiertekelTarifa("meglevo_vezereolt"),
+      hTarifa: kiertekelTarifa("meglevo_hTarifa")
+    };
+    const meglevoAmper = Number(meglevoAdatok.nappali.amperErtek) + Number(meglevoAdatok.vezereolt.amperErtek) + Number(meglevoAdatok.hTarifa.amperErtek);
+
+    const igenyeltAdatok = {
+      nappali: kiertekelTarifa("nappali"),
+      vezereolt: kiertekelTarifa("vezereolt"),
+      hTarifa: kiertekelTarifa("hTarifa")
+    };
+    const osszAmper = Number(igenyeltAdatok.nappali.amperErtek) + Number(igenyeltAdatok.vezereolt.amperErtek) + Number(igenyeltAdatok.hTarifa.amperErtek);
+
+    const bovitesiAmper = Math.max(0, osszAmper - meglevoAmper);
+    const dijmentesKeret = Math.max(32, meglevoAmper);
+    const fizetendoAmper = Math.max(0, osszAmper - dijmentesKeret);
+    const hfhDij = fizetendoAmper * 4953;
+
+    const elCsatDijas = document.getElementById("csatlakozasDijas");
+    const extraDij = (elCsatDijas && elCsatDijas.checked) ? 425450 : 0;
+
+    const elStatusz = document.getElementById("csatlakozasStatusz");
+    if (elStatusz) elStatusz.style.display = (elCsatDijas && elCsatDijas.checked) ? "block" : "none";
+
+    const vegosszeg = hfhDij + extraDij;
+    const elCsat = document.getElementById("csatlakozoTipus");
+    const csatTipus = elCsat ? elCsat.value : "Légkábeles";
+
+    const meglevoReszek = [];
+    if (meglevoAdatok.nappali.leiras) meglevoReszek.push("Nappali: " + meglevoAdatok.nappali.leiras);
+    if (meglevoAdatok.vezereolt.leiras) meglevoReszek.push("Vezérelt: " + meglevoAdatok.vezereolt.leiras);
+    if (meglevoAdatok.hTarifa.leiras) meglevoReszek.push("H-Tarifa: " + meglevoAdatok.hTarifa.leiras);
+    const meglevoLeiras = meglevoReszek.length > 0 ? meglevoReszek.join(" | ") : "Nincs meglévő mérő (0 A)";
+
+    const szovegReszek = [csatTipus + " csatlakozás"];
+    if (igenyeltAdatok.nappali.leiras) szovegReszek.push("Nappali: " + igenyeltAdatok.nappali.leiras);
+    if (igenyeltAdatok.vezereolt.leiras) szovegReszek.push("Vezérelt: " + igenyeltAdatok.vezereolt.leiras);
+    if (igenyeltAdatok.hTarifa.leiras) szovegReszek.push("H-Tarifa: " + igenyeltAdatok.hTarifa.leiras);
+    const teljesLeiras = szovegReszek.join(" | ");
+
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+    setTxt("szovegesMeglevoTeljesitmeny", meglevoLeiras);
+    setTxt("szovegesTeljesitmeny", teljesLeiras);
+    setTxt("meglevoAmperMezo", meglevoAmper);
+    setTxt("osszesAmperMezo", osszAmper);
+    setTxt("bovitesiAmperMezo", bovitesiAmper);
+    setTxt("kedvezmenyAmperMezo", dijmentesKeret);
+    setTxt("fizetendoAmperMezo", fizetendoAmper);
+    setTxt("hfhVegosszeg", vegosszeg.toLocaleString("hu-HU") + " Ft");
+
+    window.utolsoEonKalkulacio = {
+      meglevoLeiras, teljesLeiras, meglevoAmper, osszAmper,
+      bovitesiAmper, dijmentesKeret, fizetendoAmper, hfhDij, extraDij, vegosszeg
     };
   }
 
-  function eonKosarba() {
-    szamolEon();
-    const c = window._eonCalc;
+  function hozzaadEonAzArajanlathoz() {
+    if (!window.utolsoEonKalkulacio) szamolEonMatek();
+    const k = window.utolsoEonKalkulacio;
+    if (!k) return;
+
     kosar = kosar.filter(x => !x.isEon);
-    const base = Date.now();
-    const megj = c.megjegyzes ? ` – ${c.megjegyzes}` : "";
+    const alapId = Date.now();
+
     kosar.push({
-      id: base,
-      megnevezes: `E.ON (${c.tipus}, ${c.fazis}): ${c.megA}A → ${c.igA}A (+${c.bov}A)${megj}`,
-      egysagar: 0,
-      mennyiseg: 1,
-      osszeg: 0,
-      isEon: true
+      id: alapId,
+      megnevezes: `E.ON teljesítmény igény: ${k.teljesLeiras} (Meglévő: ${k.meglevoAmper}A → Igényelt: ${k.osszAmper}A, Bővítés: +${k.bovitesiAmper}A)`,
+      egysagar: 0, mennyiseg: 1, osszeg: 0, isEon: true, isOsszesito: true
     });
-    if (c.fizAmp > 0) {
+
+    if (k.fizetendoAmper > 0) {
       kosar.push({
-        id: base + 1,
-        megnevezes: `E.ON HFH (${c.fizAmp}A, ${c.keret}A felett)`,
-        egysagar: c.hfhAr,
-        mennyiseg: c.fizAmp,
-        osszeg: c.hfh,
-        isEon: true
+        id: alapId + 1,
+        megnevezes: `E.ON Hálózatfejlesztési hozzájárulás (${k.fizetendoAmper} A fizetendő különbözet, ${k.dijmentesKeret}A keret felett)`,
+        egysagar: 4953, mennyiseg: k.fizetendoAmper, osszeg: k.hfhDij, isEon: true, isOsszesito: true
+      });
+    } else {
+      kosar.push({
+        id: alapId + 1,
+        megnevezes: `E.ON HFH hozzájárulás (${k.dijmentesKeret}A alanyi/meglévő kereten belül – díjmentes)`,
+        egysagar: 0, mennyiseg: 1, osszeg: 0, isEon: true, isOsszesito: true
       });
     }
-    if (c.csat > 0) {
+
+    if (k.extraDij > 0) {
       kosar.push({
-        id: base + 2,
+        id: alapId + 2,
         megnevezes: "E.ON csatlakozási díj (Bruttó)",
-        egysagar: c.csat,
-        mennyiseg: 1,
-        osszeg: c.csat,
-        isEon: true
+        egysagar: 425450, mennyiseg: 1, osszeg: k.extraDij, isEon: true, isOsszesito: true
       });
     }
+
     renderKosar();
     mentDraft();
-    valtTab("tab-ajanlat", document.querySelector(".nav-btn"));
+    valtTab("tab-ajanlat", document.querySelectorAll(".nav-btn")[0]);
+    showToast("Az E.ON számítás tételei sikeresen hozzáadva az árajánlathoz!");
   }
 
+  /* PROJEKT BETÖLTÉS ÉS TÖRLÉS */
   async function betoltProjektek() {
     try {
       const list = await gasCall("listazzProjekteket") || [];
       const sel = document.getElementById("projektLista");
+      const prev = sel.value;
       sel.innerHTML = '<option value="">-- Válassz mentett projektet --</option>';
-      list.forEach(p => { const o = document.createElement("option"); o.value = p; o.text = p; sel.appendChild(o); });
+      list.forEach(p => {
+        const o = document.createElement("option");
+        o.value = p; o.text = p;
+        sel.appendChild(o);
+      });
+      if (prev && list.includes(prev)) sel.value = prev;
+
       const lapDiv = document.getElementById("ugyfelLapLista");
-      lapDiv.innerHTML = list.map(p => `<div class="item-card" style="display:flex; justify-content:space-between; align-items:center;"><strong>${esc(p)}</strong><button type="button" class="mini-btn" style="background:var(--amber);" onclick="megnyitProjektNevvel(${JSON.stringify(p)})">Megnyit</button></div>`).join("");
+      lapDiv.innerHTML = list.map(p => `
+        <div class="item-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong>${esc(p)}</strong>
+          <button type="button" class="mini-btn" style="background:var(--amber);" onclick="megnyitUgyfelAzAjanlatban(${JSON.stringify(p)})">Megnyit</button>
+        </div>
+      `).join("");
     } catch (e) {}
   }
 
-  async function megnyitProjektNevvel(nev) {
+  async function megnyitUgyfelAzAjanlatban(nev) {
     if (!nev) return;
-    valtTab("tab-ajanlat", document.querySelector(".nav-btn"));
-    document.getElementById("projektLista").value = nev;
+    valtTab("tab-ajanlat", document.querySelectorAll(".nav-btn")[0]);
     await betoltProjekt(nev);
   }
 
   async function betoltProjekt(konkretNev = null) {
-    const nev = (typeof konkretNev === "string" && konkretNev) ? konkretNev : document.getElementById("projektLista").value;
-    if (!nev) return;
+    const nev = (typeof konkretNev === "string" && konkretNev)
+      ? konkretNev.trim()
+      : document.getElementById("projektLista").value.trim();
+
+    if (!nev) {
+      showToast("Nincs kiválasztott ügyfél/projekt.", true);
+      return;
+    }
+
     try {
-      const raw = await gasCall("betoltProjektet", { ugyfelNeve: nev });
+      let raw = await gasCall("betoltProjektet", { ugyfelNeve: nev });
+      let felhasznaltNev = nev;
+
       if (!raw) {
-        showToast("A(z) '" + nev + "' megrendelő lap nem található.", true);
+        const projektek = await gasCall("listazzProjekteket") || [];
+        const talalat = projektek.find(p => String(p || "").trim().toLowerCase() === nev.toLowerCase());
+        if (talalat) {
+          raw = await gasCall("betoltProjektet", { ugyfelNeve: talalat });
+          felhasznaltNev = talalat;
+        }
+      }
+
+      if (!raw) {
+        showToast(`A(z) "${nev}" ügyfélhez nem található külön megrendelő lap a táblázatban.`, true);
         return;
       }
+
       const ad = JSON.parse(raw);
-      document.getElementById("ugyfelNev").value = ad.kliensNev || nev;
-      document.getElementById("munkadij").value = ad.munkadij || 0;
+      projektCache[felhasznaltNev] = ad;
+
+      const sel = document.getElementById("projektLista");
+      if (sel && Array.from(sel.options).some(o => o.value === felhasznaltNev)) {
+        sel.value = felhasznaltNev;
+      }
+
+      document.getElementById("ugyfelNev").value = ad.kliensNev || felhasznaltNev;
+      document.getElementById("munkadij").value = Number(ad.munkadij) || 0;
       document.getElementById("egyediMegjegyzes").value = ad.egyediSzoveg || "";
       kosar = Array.isArray(ad.anyagok) ? ad.anyagok : [];
       renderKosar();
       mentDraft();
-      showToast("Betöltve: " + (ad.kliensNev || nev));
-    } catch (e) { showToast(e.message, true); }
+      showToast("Betöltve: " + (ad.kliensNev || felhasznaltNev));
+    } catch (e) {
+      showToast("Betöltési hiba: " + e.message, true);
+    }
   }
 
   async function torolProjekt() {
@@ -684,6 +1309,7 @@
     if (!nev || !confirm(`Törlöd a(z) '${nev}' projektet?`)) return;
     try {
       const msg = await gasCall("torolProjektet", { ugyfelNeve: nev });
+      delete projektCache[nev];
       betoltProjektek();
       showToast(msg);
     } catch (e) { showToast(e.message, true); }
@@ -701,6 +1327,7 @@
         alairasBase64: signed ? sigCanvas.toDataURL() : "",
         egyediSzoveg: document.getElementById("egyediMegjegyzes").value
       });
+      delete projektCache[ugyfelNeve];
       betoltProjektek();
       showToast(msg);
     } catch (e) { showToast(e.message, true); }
@@ -720,52 +1347,453 @@
         alairasBase64: signed ? sigCanvas.toDataURL() : "",
         egyediSzoveg: document.getElementById("egyediMegjegyzes").value
       });
+      delete projektCache[ugyfelNeve];
       betoltProjektek();
       showToast(msg);
     } catch (e) { showToast(e.message, true); }
   }
 
   function atkuldesNaploba() {
-    document.getElementById("naploUgyfel").value = document.getElementById("ugyfelNev").value.trim();
+    const aktNev = document.getElementById("ugyfelNev").value.trim();
+    const sel = document.getElementById("fUgyfel");
+    if (aktNev && sel) {
+      const egyezo = Array.from(sel.options).find(o => o.value === aktNev);
+      if (egyezo) {
+        sel.value = aktNev;
+        kezelesUgyfelValtas();
+      } else {
+        sel.value = "__EGYEDI__";
+        kezelesUgyfelValtas();
+        document.getElementById("fEgyediUgyfel").value = aktNev;
+      }
+    }
     const anyag = kosar.filter(x => !x.isEon).reduce((s, x) => s + (Number(x.osszeg) || 0), 0);
     const eon = kosar.filter(x => x.isEon).reduce((s, x) => s + (Number(x.osszeg) || 0), 0);
     const mdij = Number(document.getElementById("munkadij").value) || 0;
-    document.getElementById("naploOsszeg").value = anyag + eon + mdij;
+    document.getElementById("fOsszeg").value = anyag + eon + mdij;
     valtTab("tab-naplo", document.querySelectorAll(".nav-btn")[2]);
   }
 
-  async function betoltNaplo() {
-    try {
-      const sorok = await gasCall("getMunkaNaploSorok") || [];
-      const el = document.getElementById("naploLista");
-      el.innerHTML = sorok.map(s => `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <div style="font-weight:800;">${esc(s.ugyfel)} <span class="pill">${esc(s.statusz)}</span></div>
-            <button type="button" class="mini-btn" style="background:var(--amber);" onclick="megnyitProjektNevvel(${JSON.stringify(s.ugyfel)})">Ügyfél megnyitása</button>
-          </div>
-          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${esc(s.datum)} • ${Number(s.osszeg).toLocaleString("hu-HU")} Ft${s.iktatoszam ? " • " + esc(s.iktatoszam) : ""}</div>
-        </div>
-      `).join("");
-    } catch (e) {}
+  /* MUNKA NAPLÓ MODUL FÜGGVÉNYEK */
+  function betoltNaploEsUgyfelek(forceRefresh = false) {
+    if (forceRefresh) projektCache = {};
+    betoltMentettUgyfeleket();
+    betoltNaplot();
   }
 
-  async function mentNaploSor() {
-    const ugyfel = document.getElementById("naploUgyfel").value.trim();
-    if (!ugyfel) { alert("Add meg az ügyfél nevét!"); return; }
-    try {
-      await gasCall("addMunkaNaploSor", {
-        adat: {
-          datum: document.getElementById("naploDatum").value,
-          ugyfel,
-          statusz: document.getElementById("naploStatusz").value,
-          osszeg: Number(document.getElementById("naploOsszeg").value) || 0
+  function kiszamolProjektOsszegeket(projektObj) {
+    const anyagok = Array.isArray(projektObj && projektObj.anyagok) ? projektObj.anyagok : [];
+    const anyagOsszeg = anyagok.reduce((sum, item) => {
+      const sorOsszeg = Number(item.osszeg);
+      if (!isNaN(sorOsszeg) && sorOsszeg > 0) return sum + sorOsszeg;
+      const ar = Number(item.egysagar || item.ar || 0) || 0;
+      const db = Number(item.mennyiseg || 1) || 1;
+      return sum + (ar * db);
+    }, 0);
+    const munkadij = Number(projektObj && projektObj.munkadij) || 0;
+    return { anyagOsszeg, munkadij, vegosszeg: anyagOsszeg + munkadij, anyagok };
+  }
+
+  function frissitAdatbazisOsszesitot(projektekLista) {
+    let osszAnyag = 0, osszMunkadij = 0, osszVeg = 0;
+    projektekLista.forEach(p => {
+      const m = kiszamolProjektOsszegeket(p);
+      osszAnyag += m.anyagOsszeg;
+      osszMunkadij += m.munkadij;
+      osszVeg += m.vegosszeg;
+    });
+    document.getElementById("dbAnyagOsszeg").innerText = osszAnyag.toLocaleString("hu-HU") + " Ft";
+    document.getElementById("dbMunkadijOsszeg").innerText = osszMunkadij.toLocaleString("hu-HU") + " Ft";
+    document.getElementById("dbVegosszeg").innerText = osszVeg.toLocaleString("hu-HU") + " Ft";
+    document.getElementById("dbProjektSzam").innerText = projektekLista.length + " db projektből számolva";
+  }
+
+  async function betoltMindenProjektOsszesitest(nevek) {
+    if (!Array.isArray(nevek) || nevek.length === 0) {
+      frissitAdatbazisOsszesitot([]);
+      return;
+    }
+    const egyediNevek = Array.from(new Set(nevek.filter(Boolean)));
+    const eredmenyek = [];
+
+    for (const nev of egyediNevek) {
+      if (projektCache[nev]) {
+        eredmenyek.push(projektCache[nev]);
+        continue;
+      }
+      try {
+        const resJson = await gasCall("betoltProjektet", { ugyfelNeve: nev });
+        if (resJson) {
+          const parsed = JSON.parse(resJson);
+          projektCache[nev] = parsed;
+          eredmenyek.push(parsed);
         }
-      });
-      betoltNaplo();
-    } catch (e) { alert(e.message); }
+      } catch (e) {}
+    }
+    frissitAdatbazisOsszesitot(eredmenyek);
   }
 
+  async function betoltMentettUgyfeleket() {
+    try {
+      const nevek = await gasCall("listazzProjekteket");
+      const sel = document.getElementById("fUgyfel");
+      if (!sel) return;
+      const elozo = sel.value;
+      const lista = Array.isArray(nevek) ? nevek : [];
+
+      sel.innerHTML = '<option value="">-- Válassz mentett ügyfelet / projektet --</option>';
+      lista.forEach(nev => {
+        const opt = document.createElement("option");
+        opt.value = nev;
+        opt.text = nev;
+        sel.appendChild(opt);
+      });
+
+      const egyediOpt = document.createElement("option");
+      egyediOpt.value = "__EGYEDI__";
+      egyediOpt.text = "+ Egyedi / új név megadása...";
+      sel.appendChild(egyediOpt);
+
+      if (elozo && Array.from(sel.options).some(o => o.value === elozo)) sel.value = elozo;
+
+      kezelesUgyfelValtas();
+      betoltMindenProjektOsszesitest(lista);
+    } catch (err) {
+      naploUzenet("Mentett ügyfélnevek betöltése sikertelen: " + err.message, true);
+    }
+  }
+
+  function megjelenitUgyfelAdatokat(nev, projektObj) {
+    const kartya = document.getElementById("kivalasztottUgyfelKartya");
+    if (!kartya) return;
+    if (!nev || nev === "__EGYEDI__") { kartya.style.display = "none"; return; }
+
+    const m = kiszamolProjektOsszegeket(projektObj || {});
+    kartya.style.display = "block";
+    document.getElementById("autoUgyfelCim").innerText = "Megrendelő: " + ((projektObj && projektObj.kliensNev) || nev);
+    document.getElementById("autoUgyfelAllapot").innerText = "Automatikusan betöltve";
+    document.getElementById("autoAnyagOsszeg").innerText = m.anyagOsszeg.toLocaleString("hu-HU") + " Ft";
+    document.getElementById("autoMunkadijOsszeg").innerText = m.munkadij.toLocaleString("hu-HU") + " Ft";
+    document.getElementById("autoVegosszeg").innerText = m.vegosszeg.toLocaleString("hu-HU") + " Ft";
+    document.getElementById("autoTetelDb").innerText = m.anyagok.length + " db";
+
+    const megj = (projektObj && projektObj.egyediSzoveg) ? String(projektObj.egyediSzoveg).trim() : "";
+    document.getElementById("autoMegjegyzesSor").innerText = megj ? ("Projekt megjegyzés: " + megj) : "";
+
+    const listaEl = document.getElementById("autoTetelLista");
+    listaEl.innerHTML = "";
+    m.anyagok.forEach(item => {
+      const li = document.createElement("li");
+      const db = Number(item.mennyiseg || 1) || 1;
+      const sorOssz = Number(item.osszeg) || ((Number(item.egysagar || item.ar || 0) || 0) * db);
+      li.textContent = `${item.megnevezes || "Tétel"} — ${db} db — ${sorOssz.toLocaleString("hu-HU")} Ft`;
+      listaEl.appendChild(li);
+    });
+
+    if (m.vegosszeg > 0) document.getElementById("fOsszeg").value = m.vegosszeg;
+    const megjInput = document.getElementById("fMegjegyzes");
+    if (megj && !megjInput.value) megjInput.value = megj;
+
+    const korabbiNaplo = naploAdatok.find(x => String(x.ugyfel || "").trim().toLowerCase() === nev.trim().toLowerCase());
+    if (korabbiNaplo) {
+      if (korabbiNaplo.cim && !document.getElementById("fCim").value) document.getElementById("fCim").value = korabbiNaplo.cim;
+      if (korabbiNaplo.tipus) document.getElementById("fTipus").value = korabbiNaplo.tipus;
+      if (korabbiNaplo.statusz) document.getElementById("fStatusz").value = korabbiNaplo.statusz;
+      if (korabbiNaplo.link && !document.getElementById("fLink").value) document.getElementById("fLink").value = korabbiNaplo.link;
+    }
+  }
+
+  async function kezelesUgyfelValtas() {
+    const sel = document.getElementById("fUgyfel");
+    const doboz = document.getElementById("fEgyediUgyfelDoboz");
+    const input = document.getElementById("fEgyediUgyfel");
+    const kartya = document.getElementById("kivalasztottUgyfelKartya");
+    if (!sel || !doboz || !input || !kartya) return;
+
+    if (sel.value === "__EGYEDI__") {
+      doboz.style.display = "block";
+      input.required = true;
+      kartya.style.display = "none";
+      return;
+    }
+
+    doboz.style.display = "none";
+    input.required = false;
+    input.value = "";
+
+    const valasztottNev = sel.value;
+    if (!valasztottNev) { kartya.style.display = "none"; return; }
+
+    if (projektCache[valasztottNev]) {
+      megjelenitUgyfelAdatokat(valasztottNev, projektCache[valasztottNev]);
+      return;
+    }
+
+    kartya.style.display = "block";
+    document.getElementById("autoUgyfelCim").innerText = "Megrendelő: " + valasztottNev;
+    document.getElementById("autoUgyfelAllapot").innerText = "Adatok betöltése...";
+
+    try {
+      const resJson = await gasCall("betoltProjektet", { ugyfelNeve: valasztottNev });
+      if (!resJson) { document.getElementById("autoUgyfelAllapot").innerText = "Nincs mentett adat"; return; }
+      const parsed = JSON.parse(resJson);
+      projektCache[valasztottNev] = parsed;
+      megjelenitUgyfelAdatokat(valasztottNev, parsed);
+    } catch (e) {
+      document.getElementById("autoUgyfelAllapot").innerText = "Betöltési hiba";
+    }
+  }
+
+  function alkalmazSablont() {
+    const sablon = document.getElementById("fSablon").value;
+    if (sablon === "merohely") {
+      document.getElementById("fTipus").value = "Mérőhely";
+      document.getElementById("fStatusz").value = "Felmérve";
+      document.getElementById("fAnyagAllapot").value = "Tervezett";
+    } else if (sablon === "bovites") {
+      document.getElementById("fTipus").value = "Teljesítménybővítés";
+      document.getElementById("fStatusz").value = "Igény beadva";
+      document.getElementById("fVarakozik").value = "E.ON szerződésre";
+    } else if (sablon === "zaropecset") {
+      document.getElementById("fTipus").value = "Zárópecsét-bontás";
+      document.getElementById("fStatusz").value = "Jegyzőkönyv kész";
+      document.getElementById("fAnyagAllapot").value = "Nem szükséges";
+    } else if (sablon === "vbf") {
+      document.getElementById("fTipus").value = "VBF";
+      document.getElementById("fStatusz").value = "Jegyzőkönyv kész";
+      document.getElementById("fAnyagAllapot").value = "Nem szükséges";
+    } else if (sablon === "foldeles") {
+      document.getElementById("fTipus").value = "Földelés";
+      document.getElementById("fStatusz").value = "Jegyzőkönyv kész";
+      document.getElementById("fAnyagAllapot").value = "Nem szükséges";
+    }
+  }
+
+  function allasNapokSzama(datumStr) {
+    if (!datumStr) return 0;
+    const d = new Date(String(datumStr).slice(0, 10) + "T00:00:00");
+    if (isNaN(d.getTime())) return 0;
+    const most = new Date();
+    const mai = new Date(most.getFullYear(), most.getMonth(), most.getDate());
+    return Math.max(0, Math.floor((mai - d) / (1000 * 60 * 60 * 24)));
+  }
+
+  function frissitKpiKartyak(lista) {
+    const nyitottElemek = lista.filter(x => !(x.szamlazva && x.fizetve && x.lezarva));
+    const lezartElemek = lista.filter(x => x.szamlazva && x.fizetve && x.lezarva);
+    const most = new Date();
+    const aktHonapPrefix = `${most.getFullYear()}-${String(most.getMonth() + 1).padStart(2, "0")}`;
+    const haviOsszeg = lista.filter(x => String(x.datum || "").startsWith(aktHonapPrefix)).reduce((acc, x) => acc + (Number(x.osszeg) || 0), 0);
+    const nyitottOsszeg = lista.filter(x => !x.fizetve).reduce((acc, x) => acc + (Number(x.osszeg) || 0), 0);
+
+    document.getElementById("kpiNyitott").innerText = nyitottElemek.length + " db";
+    document.getElementById("kpiLezart").innerText = lezartElemek.length + " db";
+    document.getElementById("kpiHaviOsszeg").innerText = haviOsszeg.toLocaleString("hu-HU") + " Ft";
+    document.getElementById("kpiNyitottOsszeg").innerText = nyitottOsszeg.toLocaleString("hu-HU") + " Ft";
+  }
+
+  async function betoltNaplot() {
+    try {
+      const sorok = await gasCall("getMunkaNaploSorok");
+      naploAdatok = Array.isArray(sorok) ? sorok : [];
+      frissitKpiKartyak(naploAdatok);
+      szurEsKirajzol();
+    } catch (err) {
+      naploUzenet("Hiba a napló betöltésekor: " + err.message, true);
+    }
+  }
+
+  async function mentUjBejegyzes(e) {
+    e.preventDefault();
+    const valasztottUgyfel = document.getElementById("fUgyfel").value;
+    const ugyfelNev = (valasztottUgyfel === "__EGYEDI__")
+      ? document.getElementById("fEgyediUgyfel").value.trim()
+      : valasztottUgyfel.trim();
+
+    if (!ugyfelNev) { naploUzenet("Válassz ki egy mentett ügyfelet, vagy adj meg egy egyedi nevet!", true); return; }
+
+    const ujSor = {
+      datum: document.getElementById("fDatum").value.trim(),
+      iktatoszam: document.getElementById("fIktato").value.trim(),
+      tipus: document.getElementById("fTipus").value,
+      ugyfel: ugyfelNev,
+      cim: document.getElementById("fCim").value.trim(),
+      statusz: document.getElementById("fStatusz").value,
+      varakozik: document.getElementById("fVarakozik").value,
+      alairas: document.getElementById("fAlairas").value,
+      anyagAllapot: document.getElementById("fAnyagAllapot").value,
+      osszeg: Number(document.getElementById("fOsszeg").value) || 0,
+      link: document.getElementById("fLink").value.trim(),
+      megjegyzes: document.getElementById("fMegjegyzes").value.trim(),
+      szamlazva: false,
+      fizetve: false,
+      lezarva: document.getElementById("fStatusz").value === "Lezárva"
+    };
+
+    try {
+      await gasCall("addMunkaNaploSor", { adat: ujSor });
+      document.getElementById("fUgyfel").value = "";
+      document.getElementById("fEgyediUgyfel").value = "";
+      kezelesUgyfelValtas();
+      document.getElementById("fCim").value = "";
+      document.getElementById("fOsszeg").value = "0";
+      document.getElementById("fLink").value = "";
+      document.getElementById("fMegjegyzes").value = "";
+      frissitDatumEsIktato();
+      naploUzenet("Új bejegyzés sikeresen elmentve.", false);
+      betoltNaplot();
+    } catch (err) {
+      naploUzenet("Mentési hiba: " + err.message, true);
+    }
+  }
+
+  async function gyorsFrissites(rowNum, mezo, ertek) {
+    const sor = naploAdatok.find(x => x.rowNum === rowNum);
+    if (!sor) return;
+    sor[mezo] = ertek;
+
+    try {
+      if (mezo === "statusz" && ertek === "Lezárva" && !sor.lezarva) {
+        sor.lezarva = true;
+        await gasCall("updateMunkaNaploMezo", { rowNum, mezo: "lezarva", ertek: true });
+      }
+      await gasCall("updateMunkaNaploMezo", { rowNum, mezo, ertek });
+      frissitKpiKartyak(naploAdatok);
+      szurEsKirajzol();
+      naploUzenet("Módosítás elmentve a naplóba.", false);
+    } catch (err) {
+      naploUzenet("Frissítési hiba: " + err.message, true);
+    }
+  }
+
+  async function torolNaploSort(rowNum, ugyfel) {
+    if (!confirm(`Biztosan törlöd a(z) "${ugyfel}" naplóbejegyzését?`)) return;
+    try {
+      await gasCall("deleteMunkaNaploSor", { rowNum });
+      naploUzenet("Bejegyzés törölve.", false);
+      betoltNaplot();
+    } catch (err) {
+      naploUzenet("Törlési hiba: " + err.message, true);
+    }
+  }
+
+  function gyorsAllapotSzuro(allapot, btnEl) {
+    document.getElementById("szuroAllapot").value = allapot;
+    document.querySelectorAll(".mn-pill").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    szurEsKirajzol();
+  }
+
+  function szurokTorlese() {
+    document.getElementById("keresoInput").value = "";
+    document.getElementById("szuroTipus").value = "";
+    document.getElementById("szuroAllapot").value = "mind";
+    document.querySelectorAll(".mn-pill").forEach(b => b.classList.remove("active"));
+    const mindBtn = document.getElementById("pill-mind");
+    if (mindBtn) mindBtn.classList.add("active");
+    szurEsKirajzol();
+  }
+
+  function szurEsKirajzol() {
+    const q = (document.getElementById("keresoInput").value || "").toLowerCase().trim();
+    const tipus = document.getElementById("szuroTipus").value;
+    const allapot = document.getElementById("szuroAllapot").value;
+    const tbody = document.getElementById("naploTbody");
+
+    const szurt = naploAdatok.filter(sor => {
+      const szovegMatch = !q || [
+        sor.ugyfel, sor.cim, sor.iktatoszam, sor.megjegyzes, sor.tipus, sor.statusz
+      ].some(v => String(v || "").toLowerCase().includes(q));
+
+      const tipusMatch = !tipus || sor.tipus === tipus;
+      const teljesenLezart = Boolean(sor.szamlazva && sor.fizetve && sor.lezarva);
+      const varakozik = sor.varakozik && sor.varakozik !== "-";
+      const napok = allasNapokSzama(sor.datum);
+
+      let allapotMatch = true;
+      if (allapot === "nyitott") allapotMatch = !teljesenLezart;
+      else if (allapot === "varakozik") allapotMatch = Boolean(varakozik);
+      else if (allapot === "surgos") allapotMatch = !teljesenLezart && napok >= 7;
+      else if (allapot === "lezart") allapotMatch = teljesenLezart;
+
+      return szovegMatch && tipusMatch && allapotMatch;
+    });
+
+    utolsoSzurtLista = szurt;
+
+    if (szurt.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:#64748b; padding:16px;">Nincs a szűrésnek megfelelő tétel.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = "";
+    szurt.forEach(sor => {
+      const napok = allasNapokSzama(sor.datum);
+      const teljesenLezart = Boolean(sor.szamlazva && sor.fizetve && sor.lezarva);
+      const surgos = !teljesenLezart && napok >= 7;
+
+      const varText = (sor.varakozik && sor.varakozik !== "-")
+        ? `<span class="mn-badge mn-b-var">${esc(sor.varakozik)}</span><br><small style="color:${surgos ? '#b91c1c' : '#64748b'}; font-weight:${surgos ? '700' : '400'};">${napok} napja</small>`
+        : `<span style="color:${surgos ? '#b91c1c' : '#64748b'}; font-weight:${surgos ? '700' : '400'};">${napok} napja${surgos ? ' •' : ''}</span>`;
+
+      const statuszSelectHtml = `<select onchange="gyorsFrissites(${sor.rowNum}, 'statusz', this.value)" style="min-height:32px; padding:4px 6px; font-size:12px; width:auto;">` +
+        STATUSZ_OPCIOK.map(st => `<option value="${esc(st)}" ${sor.statusz === st ? "selected" : ""}>${esc(st)}</option>`).join("") +
+        `</select>`;
+
+      const linkHtml = sor.link
+        ? `<a href="${esc(sor.link)}" target="_blank" rel="noopener noreferrer">Dokumentum</a>`
+        : `<span style="color:#94a3b8;">-</span>`;
+
+      const tr = document.createElement("tr");
+      if (surgos) tr.className = "surgos-sor";
+      tr.innerHTML = `
+        <td><strong>${esc(sor.datum)}</strong><br><small style="color:#64748b;">${esc(sor.iktatoszam || "-")}</small></td>
+        <td>
+          <strong>${esc(sor.ugyfel)}</strong><br>
+          <small style="color:#475569;">${esc(sor.cim || "-")}</small><br>
+          <button type="button" class="mini-btn" style="background:var(--amber); margin-top:4px;" onclick="megnyitUgyfelAzAjanlatban(${JSON.stringify(sor.ugyfel)})">Megrendelő megnyitása</button>
+        </td>
+        <td><span class="mn-badge ${sor.lezarva ? 'mn-b-kesz' : (surgos ? 'mn-b-surgos' : 'mn-b-nyitott')}">${esc(sor.tipus)}</span></td>
+        <td>${statuszSelectHtml}</td>
+        <td>${varText}</td>
+        <td><div>${esc(sor.alairas || "Nincs")}</div><small style="color:#475569;">Anyag: ${esc(sor.anyagAllapot || "Tervezett")}</small></td>
+        <td>
+          <div class="mn-pipa-csoport">
+            <label><input type="checkbox" ${sor.szamlazva ? "checked" : ""} onchange="gyorsFrissites(${sor.rowNum}, 'szamlazva', this.checked)"> Számla</label>
+            <label><input type="checkbox" ${sor.fizetve ? "checked" : ""} onchange="gyorsFrissites(${sor.rowNum}, 'fizetve', this.checked)"> Fizetve</label>
+            <label><input type="checkbox" ${sor.lezarva ? "checked" : ""} onchange="gyorsFrissites(${sor.rowNum}, 'lezarva', this.checked)"> Zárva</label>
+          </div>
+        </td>
+        <td style="text-align:right; font-weight:700; white-space:nowrap;">${(Number(sor.osszeg) || 0).toLocaleString("hu-HU")} Ft</td>
+        <td><div>${esc(sor.megjegyzes || "-")}</div><div>${linkHtml}</div></td>
+        <td><button type="button" class="mini-btn" style="background:var(--red);" onclick="torolNaploSort(${sor.rowNum}, ${JSON.stringify(sor.ugyfel)})">Töröl</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function exportNaploCsv() {
+    const lista = utolsoSzurtLista.length ? utolsoSzurtLista : naploAdatok;
+    if (!lista.length) { alert("Nincs exportálható naplóbejegyzés."); return; }
+    const fejlec = ["Dátum", "Iktatószám", "Típus", "Ügyfél", "Cím/hrsz.", "Státusz", "Várakozik", "Aláírás", "Anyag", "Számlázva", "Fizetve", "Lezárva", "Összeg (Ft)", "Megjegyzés"];
+    const sorok = lista.map(s => [
+      s.datum, s.iktatoszam, s.tipus, s.ugyfel, s.cim, s.statusz, s.varakozik,
+      s.alairas, s.anyagAllapot, s.szamlazva ? "Igen" : "Nem", s.fizetve ? "Igen" : "Nem",
+      s.lezarva ? "Igen" : "Nem", Number(s.osszeg) || 0, s.megjegyzes || ""
+    ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";"));
+
+    const blob = new Blob(["\uFEFF" + fejlec.join(";") + "\n" + sorok.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `munka_naplo_${new Date().toISOString().slice(0,10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  /* TÖRZSADAT FUNKCIÓK */
   async function betoltTorzsadatLista() {
     const kat = document.getElementById("tsaKat").value;
     const msgEl = document.getElementById("tsaMsg");
