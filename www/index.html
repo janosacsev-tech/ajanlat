@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Mester App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #dbe2ea;
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --violet: #7c3aed;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 130px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--navy); color: #fff;
+      padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .topbar-title { font-size: 16px; font-weight: 800; }
+    .topbar-sub { font-size: 11.5px; color: #93c5fd; }
+    .hdr-btn {
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.14);
+      color: #fff; border-radius: 10px;
+      padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .view { display: none; padding: 12px; max-width: 900px; margin: 0 auto; }
+    .view.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(15,23,42,0.05);
+    }
+    .card-title { margin: 0 0 10px 0; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .pill { background: #f1f5f9; color: #334155; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .fg { margin-bottom: 11px; }
+    .fg label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; min-height: 44px; padding: 10px 12px;
+      border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff; color: var(--ink);
+    }
+    input[readonly] { background: #f1f5f9; font-weight: 700; color: #475569; }
+    textarea { min-height: 76px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      width: 100%; min-height: 44px; border: none; border-radius: 11px;
+      padding: 10px 14px; font-size: 14px; font-weight: 800; color: #fff;
+      background: var(--blue); cursor: pointer;
+    }
+    .btn-green { background: var(--green); }
+    .btn-amber { background: var(--amber); }
+    .btn-red { background: var(--red); }
+    .btn-violet { background: var(--violet); }
+    .btn-slate { background: #475569; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+    .chip { border: none; border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; background: #e2e8f0; color: #1e293b; cursor: pointer; }
+    .item-card {
+      border: 1px solid var(--border); background: var(--surface-2);
+      border-radius: 12px; padding: 11px; margin-bottom: 8px;
+    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .item-name { font-size: 13.5px; font-weight: 700; }
+    .eon-badge { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: 6px; padding: 1px 6px; font-size: 10.5px; font-weight: 800; margin-right: 5px; }
+    .item-edit-grid { display: grid; grid-template-columns: 1fr 80px auto; gap: 8px; align-items: center; }
+    .item-edit-grid input { min-height: 38px; padding: 6px 8px; font-size: 13.5px; }
+    .mini-btn { border: none; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 800; color: #fff; cursor: pointer; }
+    .sum-row { display: flex; justify-content: space-between; font-size: 13.5px; line-height: 1.8; }
+    .sum-total { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 17px; font-weight: 900; }
+    canvas.sig { width: 100%; max-width: 460px; height: 120px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; touch-action: none; }
+    .toast { margin-top: 12px; padding: 12px; border-radius: 11px; font-size: 13.5px; font-weight: 700; display: none; white-space: pre-line; }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 56px; z-index: 25;
+      background: rgba(15,23,42,0.96); color: #fff; padding: 8px 14px;
+      display: none; justify-content: space-between; align-items: center;
+    }
+    .sticky-bar.visible { display: flex; }
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    .nav-btn { border: none; background: transparent; color: var(--muted); padding: 7px 2px; font-size: 10.5px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-btn.active { color: var(--blue); background: #eff6ff; }
+    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <div class="topbar-title" id="appTitle">Árajánlat Készítő</div>
+      <div class="topbar-sub" id="appSub">Android Mester App • Apps Script Háttér</div>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button type="button" class="hdr-btn" onclick="ujAjanlat()">+ Új</button>
+      <button type="button" class="hdr-btn" onclick="atkuldesNaploba()">Naplóba</button>
+    </div>
+  </header>
+
+  <!-- 1. ÁRAJÁNLAT -->
+  <section id="tab-ajanlat" class="view active">
+    <div class="card">
+      <div class="card-title"><span>Ügyfél &amp; Projekt</span><span class="pill" id="draftStatus">Aktív</span></div>
+      <div class="fg">
+        <label for="ugyfelNev">Ügyfél / Projekt neve</label>
+        <input type="text" id="ugyfelNev" placeholder="Pl.: Kiss Antal – Esztergom" oninput="mentDraft()">
+      </div>
+      <div class="fg">
+        <label for="projektLista">Mentett projektek</label>
+        <select id="projektLista"><option value="">-- Válassz mentett projektet --</option></select>
+      </div>
+      <div class="two-col">
+        <button type="button" class="btn btn-amber" onclick="betoltProjekt()">Betöltés</button>
+        <button type="button" class="btn btn-red" onclick="torolProjekt()">Törlés</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Anyag / Tétel hozzáadása</span><span class="pill" id="kosarBadge">0 tétel</span></div>
+      <div class="fg">
+        <label for="kategoriaValaszto">Kategória</label>
+        <select id="kategoriaValaszto" onchange="kategoriaValt()"></select>
+      </div>
+      <div class="fg">
+        <label for="anyagKereso">Gyorskereső</label>
+        <input type="text" id="anyagKereso" placeholder="Keresés..." oninput="szurAnyag()">
+      </div>
+      <div class="fg">
+        <label for="anyagValaszto">Megnevezés</label>
+        <select id="anyagValaszto" onchange="anyagValt()"></select>
+      </div>
+      <div class="two-col">
+        <div class="fg"><label for="egysegAr">Egységár (Ft)</label><input type="number" id="egysegAr" min="0" readonly></div>
+        <div class="fg"><label for="mennyiseg">Mennyiség</label><input type="number" id="mennyiseg" value="1" min="1"></div>
+      </div>
+      <button type="button" class="btn btn-green" onclick="hozzaadTetel()">+ Tétel hozzáadása</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Ajánlati tételek</span></div>
+      <div id="kosarLista"></div>
+    </div>
+
+    <div class="card">
+      <div class="fg">
+        <label for="munkadij">Munkadíj (Ft)</label>
+        <input type="number" id="munkadij" value="0" min="0" oninput="szamolOsszeg(); mentDraft();">
+        <div class="chips">
+          <button type="button" class="chip" onclick="gyorsDij(25000)">+25 e Ft</button>
+          <button type="button" class="chip" onclick="gyorsDij(50000)">+50 e Ft</button>
+          <button type="button" class="chip" onclick="gyorsDij(100000)">+100 e Ft</button>
+          <button type="button" class="chip" onclick="dijSzazalek(20)">Anyag +20%</button>
+          <button type="button" class="chip" onclick="gyorsDij(0, true)">0 Ft</button>
+        </div>
+      </div>
+      <div class="sum-row"><span>Anyag összesen:</span><strong><span id="sumAnyag">0</span> Ft</strong></div>
+      <div class="sum-row"><span>E.ON csatlakozás / HFH:</span><strong><span id="sumEon">0</span> Ft</strong></div>
+      <div class="sum-row"><span>Munkadíj:</span><strong><span id="sumMunkadij">0</span> Ft</strong></div>
+      <div class="sum-total"><span>Végösszeg:</span><span><span id="sumVeg">0</span> Ft</span></div>
+    </div>
+
+    <div class="card">
+      <div class="fg" style="text-align:center;">
+        <label style="text-align:left;">Vállalkozó aláírása</label>
+        <canvas id="sigCanvas" class="sig" width="460" height="120"></canvas>
+        <div style="margin-top:6px;"><button type="button" class="chip" onclick="torolAlairas()">Aláírás törlése</button></div>
+      </div>
+      <div class="fg">
+        <label for="egyediMegjegyzes">Egyedi megjegyzés</label>
+        <textarea id="egyediMegjegyzes" oninput="mentDraft()"></textarea>
+      </div>
+      <div class="fg">
+        <label for="ugyfelEmail">Ügyfél e-mail címe</label>
+        <input type="email" id="ugyfelEmail" placeholder="pelda@ugyfel.hu" oninput="mentDraft()">
+      </div>
+      <div class="two-col">
+        <button type="button" class="btn btn-green" onclick="mentesDrive()">Mentés Drive-ra</button>
+        <button type="button" class="btn btn-violet" onclick="kuldesEmail()">Link küldése</button>
+      </div>
+      <div id="toast" class="toast"></div>
+    </div>
+  </section>
+
+  <!-- 2. E.ON KALKULÁTOR -->
+  <section id="tab-eon" class="view">
+    <div class="card">
+      <h3 style="margin:0 0 10px 0; color:#b45309;">⚡ E.ON Csatlakozó &amp; HFH Kalkulátor</h3>
+      <div class="fg">
+        <label for="eonTipus">Csatlakozó típusa</label>
+        <select id="eonTipus" onchange="szamolEon()">
+          <option value="Légkábeles">Légkábeles</option>
+          <option value="Földkábeles">Földkábeles</option>
+        </select>
+      </div>
+      <div class="two-col">
+        <div class="fg"><label for="eonMeglevoA">Meglévő összes amper (A)</label><input type="number" id="eonMeglevoA" value="32" min="0" oninput="szamolEon()"></div>
+        <div class="fg"><label for="eonIgenyeltA">Igényelt összes amper (A)</label><input type="number" id="eonIgenyeltA" value="32" min="0" oninput="szamolEon()"></div>
+      </div>
+      <div class="fg">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="eonCsatDij" onchange="szamolEon()" style="width:18px; height:18px; min-height:auto;">
+          <span>Csatlakozási díj (+425 450 Ft)</span>
+        </label>
+      </div>
+      <div style="background:#eff6ff; padding:12px; border-radius:10px; margin-bottom:12px; font-size:13.5px; line-height:1.7;">
+        <div>Bővítés: <strong id="eonBovites">0</strong> A • Díjmentes keret: <strong id="eonKeret">32</strong> A</div>
+        <div>Fizetendő HFH (4 953 Ft/A): <strong id="eonFizAmp">0</strong> A</div>
+        <div style="font-size:16px; font-weight:900; color:#dc2626; margin-top:4px;">E.ON fizetendő: <span id="eonVeg">0 Ft</span></div>
+      </div>
+      <button type="button" class="btn btn-green" onclick="eonKosarba()">+ Hozzáadás az árajánlathoz</button>
+    </div>
+  </section>
+
+  <!-- 3. NAPLÓ -->
+  <section id="tab-naplo" class="view">
+    <div class="card">
+      <div class="card-title"><span>Munka- és Jegyzőkönyvnapló</span><button type="button" class="mini-btn" style="background:var(--blue);" onclick="betoltNaplo()">Frissít</button></div>
+      <div class="fg"><label for="naploUgyfel">Ügyfél</label><input type="text" id="naploUgyfel" placeholder="Ügyfél neve"></div>
+      <div class="two-col">
+        <div class="fg"><label for="naploDatum">Dátum</label><input type="date" id="naploDatum"></div>
+        <div class="fg"><label for="naploOsszeg">Összeg (Ft)</label><input type="number" id="naploOsszeg" value="0"></div>
+      </div>
+      <div class="fg"><label for="naploStatusz">Státusz</label>
+        <select id="naploStatusz">
+          <option value="Felmérve">Felmérve</option>
+          <option value="Ajánlat kiküldve">Ajánlat kiküldve</option>
+          <option value="Aláírva / Megrendelve">Aláírva / Megrendelve</option>
+          <option value="Folyamatban">Folyamatban</option>
+          <option value="Elkészült">Elkészült</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-green" onclick="mentNaploSor()">+ Naplóbejegyzés mentése</button>
+    </div>
+    <div id="naploLista"></div>
+  </section>
+
+  <!-- 4. ÜGYFELEK -->
+  <section id="tab-ugyfelek" class="view">
+    <div class="card">
+      <div class="card-title"><span>Mentett megrendelő lapok</span><button type="button" class="mini-btn" style="background:var(--blue);" onclick="betoltProjektek()">Frissít</button></div>
+      <div id="ugyfelLapLista"></div>
+    </div>
+  </section>
+
+  <!-- 5. TÖRZSADAT -->
+  <section id="tab-torzsadat" class="view">
+    <div class="card">
+      <div class="card-title"><span>Törzsadat – Új anyag felvétele</span></div>
+      <div class="fg"><label for="tsaKat">Kategória</label><select id="tsaKat"></select></div>
+      <div class="fg"><label for="tsaNev">Megnevezés</label><input type="text" id="tsaNev" placeholder="Pl.: Kábel 3x2.5"></div>
+      <div class="fg"><label for="tsaAr">Egységár (Ft)</label><input type="number" id="tsaAr" placeholder="0"></div>
+      <button type="button" class="btn btn-green" onclick="mentTorzsadatTetel()">Mentés a törzsadatba</button>
+      <div id="tsaMsg" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
+    </div>
+  </section>
+
+  <div class="sticky-bar visible" id="stickyBar">
+    <div>
+      <div style="font-size:10px; color:#93c5fd; font-weight:700;">VÉGÖSSZEG</div>
+      <div style="font-size:16px; font-weight:900;"><span id="stickyVeg">0</span> Ft</div>
+    </div>
+    <button type="button" class="hdr-btn" style="background:var(--green); border-color:var(--green);" onclick="mentesDrive()">Mentés</button>
+  </div>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" onclick="valtTab('tab-ajanlat', this)"><span>📋</span><span>Ajánlat</span></button>
+    <button type="button" class="nav-btn" onclick="valtTab('tab-eon', this)"><span>⚡</span><span>E.ON</span></button>
+    <button type="button" class="nav-btn" onclick="valtTab('tab-naplo', this)"><span>📓</span><span>Napló</span></button>
+    <button type="button" class="nav-btn" onclick="valtTab('tab-ugyfelek', this)"><span>👥</span><span>Ügyfelek</span></button>
+    <button type="button" class="nav-btn" onclick="valtTab('tab-torzsadat', this)"><span>🗄️</span><span>Törzsadat</span></button>
+  </nav>
+
+<script>
+  const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbxlqJvC7N0A-VmoIX9BViN8aSbizGVRb7a5N0J8mXaPp6mfng3SZOy7czXCW46niJhlSg/exec";
+  const DRAFT_KEY = "android_mester_draft_v1";
+  let kosar = [];
+  let aktualisAnyagok = [];
+  let sigCanvas, sigCtx, drawing = false, signed = false;
+
+  async function gasCall(action, params = {}) {
+    const res = await fetch(GAS_EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action, params })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "Szerverhiba");
+    return data.result;
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg, isErr = false) {
+    const el = document.getElementById("toast");
+    el.style.display = "block";
+    el.style.background = isErr ? "#fee2e2" : "#eff6ff";
+    el.style.color = isErr ? "#991b1b" : "#1e3a8a";
+    el.innerText = msg;
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("naploDatum").value = new Date().toISOString().slice(0, 10);
+    sigCanvas = document.getElementById("sigCanvas");
+    sigCtx = sigCanvas.getContext("2d");
+    sigCtx.lineWidth = 2.5;
+    sigCtx.lineCap = "round";
+
+    const pos = (e) => {
+      const r = sigCanvas.getBoundingClientRect();
+      const t = (e.touches && e.touches[0]) ? e.touches[0] : e;
+      return { x: (t.clientX - r.left) * (sigCanvas.width / r.width), y: (t.clientY - r.top) * (sigCanvas.height / r.height) };
+    };
+    sigCanvas.addEventListener("touchstart", (e) => { drawing = true; signed = true; const p = pos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); e.preventDefault(); }, { passive: false });
+    sigCanvas.addEventListener("touchmove", (e) => { if (!drawing) return; const p = pos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); e.preventDefault(); }, { passive: false });
+    window.addEventListener("touchend", () => { drawing = false; });
+
+    visszatoltDraft();
+    renderKosar();
+    szamolEon();
+    betoltKategoriak();
+    betoltProjektek();
+  });
+
+  function torolAlairas() {
+    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+    signed = false;
+  }
+
+  function valtTab(id, btn) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (btn) btn.classList.add("active");
+    document.getElementById("stickyBar").classList.toggle("visible", id === "tab-ajanlat");
+    if (id === "tab-naplo") betoltNaplo();
+    if (id === "tab-ugyfelek") betoltProjektek();
+    if (id === "tab-torzsadat") betoltKategoriak();
+  }
+
+  function mentDraft() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        ugyfelNev: document.getElementById("ugyfelNev").value,
+        ugyfelEmail: document.getElementById("ugyfelEmail").value,
+        munkadij: document.getElementById("munkadij").value,
+        egyediMegjegyzes: document.getElementById("egyediMegjegyzes").value,
+        kosar
+      }));
+      document.getElementById("draftStatus").innerText = "Mentve";
+    } catch (e) {}
+  }
+
+  function visszatoltDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (d.ugyfelNev) document.getElementById("ugyfelNev").value = d.ugyfelNev;
+      if (d.ugyfelEmail) document.getElementById("ugyfelEmail").value = d.ugyfelEmail;
+      if (d.munkadij !== undefined) document.getElementById("munkadij").value = d.munkadij;
+      if (d.egyediMegjegyzes) document.getElementById("egyediMegjegyzes").value = d.egyediMegjegyzes;
+      if (Array.isArray(d.kosar)) kosar = d.kosar;
+    } catch (e) {}
+  }
+
+  function ujAjanlat() {
+    if (kosar.length > 0 && !confirm("Tiszta új árajánlatot indítasz?")) return;
+    document.getElementById("ugyfelNev").value = "";
+    document.getElementById("ugyfelEmail").value = "";
+    document.getElementById("munkadij").value = "0";
+    document.getElementById("egyediMegjegyzes").value = "";
+    kosar = [];
+    torolAlairas();
+    localStorage.removeItem(DRAFT_KEY);
+    renderKosar();
+  }
+
+  function gyorsDij(val, reset = false) {
+    const el = document.getElementById("munkadij");
+    el.value = reset ? 0 : ((Number(el.value) || 0) + val);
+    szamolOsszeg();
+    mentDraft();
+  }
+
+  function dijSzazalek(szaz) {
+    const anyag = kosar.filter(x => !x.isEon).reduce((s, x) => s + (Number(x.osszeg) || 0), 0);
+    document.getElementById("munkadij").value = Math.round((anyag * (szaz / 100)) / 1000) * 1000;
+    szamolOsszeg();
+    mentDraft();
+  }
+
+  async function betoltKategoriak() {
+    try {
+      const cats = await gasCall("getSheetNames");
+      ["kategoriaValaszto", "tsaKat"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">-- Válassz --</option>';
+        (cats || []).forEach(c => {
+          const o = document.createElement("option");
+          o.value = c; o.text = c;
+          sel.appendChild(o);
+        });
+        if (prev) sel.value = prev;
+      });
+    } catch (e) { showToast("Kategória hiba: " + e.message, true); }
+  }
+
+  async function kategoriaValt() {
+    const kat = document.getElementById("kategoriaValaszto").value;
+    document.getElementById("anyagKereso").value = "";
+    if (!kat) { aktualisAnyagok = []; document.getElementById("anyagValaszto").innerHTML = ""; return; }
+    try {
+      aktualisAnyagok = await gasCall("getDataFromSheet", { kategoriaLapNeve: kat }) || [];
+      szurAnyag();
+    } catch (e) { showToast(e.message, true); }
+  }
+
+  function szurAnyag() {
+    const q = (document.getElementById("anyagKereso").value || "").toLowerCase().trim();
+    const sel = document.getElementById("anyagValaszto");
+    const list = aktualisAnyagok.filter(x => String(x.megnevezes || "").toLowerCase().includes(q));
+    sel.innerHTML = '<option value="">-- Válassz anyagot (' + list.length + ') --</option>';
+    list.forEach(x => {
+      const o = document.createElement("option");
+      o.value = x.rowNum;
+      o.text = `${x.megnevezes} (${Number(x.ar).toLocaleString("hu-HU")} Ft)`;
+      sel.appendChild(o);
+    });
+    document.getElementById("egysegAr").value = "";
+  }
+
+  function anyagValt() {
+    const rn = document.getElementById("anyagValaszto").value;
+    const arEl = document.getElementById("egysegAr");
+    const found = aktualisAnyagok.find(x => x.rowNum == rn);
+    if (found) { arEl.value = Number(found.ar) || 0; arEl.readOnly = false; }
+    else { arEl.value = ""; arEl.readOnly = true; }
+  }
+
+  function hozzaadTetel() {
+    const rn = document.getElementById("anyagValaszto").value;
+    const found = aktualisAnyagok.find(x => x.rowNum == rn);
+    if (!found) return;
+    const qty = Math.max(1, parseInt(document.getElementById("mennyiseg").value, 10) || 1);
+    const price = Math.max(0, Number(document.getElementById("egysegAr").value) || 0);
+    kosar.push({ id: Date.now() + Math.floor(Math.random() * 1000), megnevezes: found.megnevezes, egysagar: price, mennyiseg: qty, osszeg: price * qty, isEon: false });
+    renderKosar();
+    mentDraft();
+  }
+
+  function modositTetel(id, qty, price) {
+    const t = kosar.find(x => x.id === id);
+    if (!t) return;
+    t.mennyiseg = Math.max(1, parseInt(qty, 10) || 1);
+    t.egysagar = Math.max(0, Number(price) || 0);
+    t.osszeg = t.mennyiseg * t.egysagar;
+    renderKosar();
+    mentDraft();
+  }
+
+  function torolTetel(id) {
+    kosar = kosar.filter(x => x.id !== id);
+    renderKosar();
+    mentDraft();
+  }
+
+  function renderKosar() {
+    const el = document.getElementById("kosarLista");
+    document.getElementById("kosarBadge").innerText = kosar.length + " tétel";
+    if (!kosar.length) {
+      el.innerHTML = '<div style="text-align:center; color:var(--muted); padding:12px;">Nincs tétel a kosárban.</div>';
+      szamolOsszeg();
+      return;
+    }
+    el.innerHTML = "";
+    kosar.forEach(t => {
+      const div = document.createElement("div");
+      div.className = "item-card";
+      div.innerHTML = `
+        <div class="item-top">
+          <div class="item-name">${t.isEon ? '<span class="eon-badge">E.ON</span>' : ''}${esc(t.megnevezes)}</div>
+          <button type="button" class="mini-btn" style="background:var(--red);" onclick="torolTetel(${t.id})">Töröl</button>
+        </div>
+        ${t.isEon ? `<div style="font-weight:800;">${Number(t.osszeg).toLocaleString("hu-HU")} Ft</div>` : `
+        <div class="item-edit-grid">
+          <input type="number" min="0" value="${Number(t.egysagar) || 0}" onchange="modositTetel(${t.id}, this.nextElementSibling.value, this.value)">
+          <input type="number" min="1" value="${t.mennyiseg}" onchange="modositTetel(${t.id}, this.value, this.previousElementSibling.value)">
+          <strong style="font-size:13px;">${Number(t.osszeg).toLocaleString("hu-HU")} Ft</strong>
+        </div>`}
+      `;
+      el.appendChild(div);
+    });
+    szamolOsszeg();
+  }
+
+  function szamolOsszeg() {
+    const anyag = kosar.filter(x => !x.isEon).reduce((s, x) => s + (Number(x.osszeg) || 0), 0);
+    const eon = kosar.filter(x => x.isEon).reduce((s, x) => s + (Number(x.osszeg) || 0), 0);
+    const mdij = Math.max(0, Number(document.getElementById("munkadij").value) || 0);
+    const veg = anyag + eon + mdij;
+    document.getElementById("sumAnyag").innerText = anyag.toLocaleString("hu-HU");
+    document.getElementById("sumEon").innerText = eon.toLocaleString("hu-HU");
+    document.getElementById("sumMunkadij").innerText = mdij.toLocaleString("hu-HU");
+    document.getElementById("sumVeg").innerText = veg.toLocaleString("hu-HU");
+    document.getElementById("stickyVeg").innerText = veg.toLocaleString("hu-HU");
+  }
+
+  function szamolEon() {
+    const megA = Math.max(0, Number(document.getElementById("eonMeglevoA").value) || 0);
+    const igA = Math.max(0, Number(document.getElementById("eonIgenyeltA").value) || 0);
+    const bov = Math.max(0, igA - megA);
+    const keret = Math.max(32, megA);
+    const fizAmp = Math.max(0, igA - keret);
+    const hfh = fizAmp * 4953;
+    const csat = document.getElementById("eonCsatDij").checked ? 425450 : 0;
+    document.getElementById("eonBovites").innerText = bov;
+    document.getElementById("eonKeret").innerText = keret;
+    document.getElementById("eonFizAmp").innerText = fizAmp;
+    document.getElementById("eonVeg").innerText = (hfh + csat).toLocaleString("hu-HU") + " Ft";
+    window._eonCalc = { tipus: document.getElementById("eonTipus").value, megA, igA, bov, keret, fizAmp, hfh, csat };
+  }
+
+  function eonKosarba() {
+    szamolEon();
+    const c = window._eonCalc;
+    kosar = kosar.filter(x => !x.isEon);
+    const base = Date.now();
+    kosar.push({ id: base, megnevezes: `E.ON (${c.tipus}): ${c.megA}A → ${c.igA}A (+${c.bov}A)`, egysagar: 0, mennyiseg: 1, osszeg: 0, isEon: true });
+    if (c.fizAmp > 0) {
+      kosar.push({ id: base + 1, megnevezes: `E.ON HFH (${c.fizAmp}A, ${c.keret}A felett)`, egysagar: 4953, mennyiseg: c.fizAmp, osszeg: c.hfh, isEon: true });
+    }
+    if (c.csat > 0) {
+      kosar.push({ id: base + 2, megnevezes: "E.ON csatlakozási díj (Bruttó)", egysagar: 425450, mennyiseg: 1, osszeg: c.csat, isEon: true });
+    }
+    renderKosar();
+    mentDraft();
+    valtTab("tab-ajanlat", document.querySelector(".nav-btn"));
+  }
+
+  async function betoltProjektek() {
+    try {
+      const list = await gasCall("listazzProjekteket") || [];
+      const sel = document.getElementById("projektLista");
+      sel.innerHTML = '<option value="">-- Válassz mentett projektet --</option>';
+      list.forEach(p => { const o = document.createElement("option"); o.value = p; o.text = p; sel.appendChild(o); });
+      const lapDiv = document.getElementById("ugyfelLapLista");
+      lapDiv.innerHTML = list.map(p => `<div class="item-card" style="display:flex; justify-content:space-between; align-items:center;"><strong>${esc(p)}</strong><button type="button" class="mini-btn" style="background:var(--amber);" onclick="document.getElementById('projektLista').value='${esc(p)}'; valtTab('tab-ajanlat', document.querySelector('.nav-btn')); betoltProjekt();">Megnyit</button></div>`).join("");
+    } catch (e) {}
+  }
+
+  async function betoltProjekt() {
+    const nev = document.getElementById("projektLista").value;
+    if (!nev) return;
+    try {
+      const raw = await gasCall("betoltProjektet", { ugyfelNeve: nev });
+      const ad = JSON.parse(raw);
+      document.getElementById("ugyfelNev").value = ad.kliensNev || "";
+      document.getElementById("munkadij").value = ad.munkadij || 0;
+      document.getElementById("egyediMegjegyzes").value = ad.egyediSzoveg || "";
+      kosar = ad.anyagok || [];
+      renderKosar();
+      mentDraft();
+      showToast("Betöltve: " + ad.kliensNev);
+    } catch (e) { showToast(e.message, true); }
+  }
+
+  async function torolProjekt() {
+    const nev = document.getElementById("projektLista").value;
+    if (!nev || !confirm(`Törlöd a(z) '${nev}' projektet?`)) return;
+    try {
+      const msg = await gasCall("torolProjektet", { ugyfelNeve: nev });
+      betoltProjektek();
+      showToast(msg);
+    } catch (e) { showToast(e.message, true); }
+  }
+
+  async function mentesDrive() {
+    const ugyfelNeve = document.getElementById("ugyfelNev").value.trim();
+    if (!ugyfelNeve) { alert("Add meg az ügyfél nevét!"); return; }
+    showToast("Mentés folyamatban...");
+    try {
+      const msg = await gasCall("generalEsMentPDF", {
+        ugyfelNeve,
+        anyagokJson: JSON.stringify(kosar),
+        munkadij: document.getElementById("munkadij").value,
+        alairasBase64: signed ? sigCanvas.toDataURL() : "",
+        egyediSzoveg: document.getElementById("egyediMegjegyzes").value
+      });
+      betoltProjektek();
+      showToast(msg);
+    } catch (e) { showToast(e.message, true); }
+  }
+
+  async function kuldesEmail() {
+    const ugyfelNeve = document.getElementById("ugyfelNev").value.trim();
+    const emailCim = document.getElementById("ugyfelEmail").value.trim();
+    if (!ugyfelNeve || !emailCim) { alert("Ügyfél neve és e-mail címe kötelező!"); return; }
+    showToast("E-mail küldése...");
+    try {
+      const msg = await gasCall("generalEsKuldPDF", {
+        emailCim,
+        ugyfelNeve,
+        anyagokJson: JSON.stringify(kosar),
+        munkadij: document.getElementById("munkadij").value,
+        alairasBase64: signed ? sigCanvas.toDataURL() : "",
+        egyediSzoveg: document.getElementById("egyediMegjegyzes").value
+      });
+      betoltProjektek();
+      showToast(msg);
+    } catch (e) { showToast(e.message, true); }
+  }
+
+  function atkuldesNaploba() {
+    document.getElementById("naploUgyfel").value = document.getElementById("ugyfelNev").value.trim();
+    const anyag = kosar.filter(x => !x.isEon).reduce((s, x) => s + (Number(x.osszeg) || 0), 0);
+    const eon = kosar.filter(x => x.isEon).reduce((s, x) => s + (Number(x.osszeg) || 0), 0);
+    const mdij = Number(document.getElementById("munkadij").value) || 0;
+    document.getElementById("naploOsszeg").value = anyag + eon + mdij;
+    valtTab("tab-naplo", document.querySelectorAll(".nav-btn")[2]);
+  }
+
+  async function betoltNaplo() {
+    try {
+      const sorok = await gasCall("getMunkaNaploSorok") || [];
+      const el = document.getElementById("naploLista");
+      el.innerHTML = sorok.map(s => `
+        <div class="card">
+          <div style="font-weight:800;">${esc(s.ugyfel)} <span class="pill">${esc(s.statusz)}</span></div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${esc(s.datum)} • ${Number(s.osszeg).toLocaleString("hu-HU")} Ft</div>
+        </div>
+      `).join("");
+    } catch (e) {}
+  }
+
+  async function mentNaploSor() {
+    const ugyfel = document.getElementById("naploUgyfel").value.trim();
+    if (!ugyfel) { alert("Add meg az ügyfél nevét!"); return; }
+    try {
+      await gasCall("addMunkaNaploSor", {
+        adat: {
+          datum: document.getElementById("naploDatum").value,
+          ugyfel,
+          statusz: document.getElementById("naploStatusz").value,
+          osszeg: Number(document.getElementById("naploOsszeg").value) || 0
+        }
+      });
+      betoltNaplo();
+    } catch (e) { alert(e.message); }
+  }
+
+  async function mentTorzsadatTetel() {
+    const kategoriaNev = document.getElementById("tsaKat").value;
+    const megnevezes = document.getElementById("tsaNev").value.trim();
+    const ar = Number(document.getElementById("tsaAr").value);
+    if (!kategoriaNev || !megnevezes || isNaN(ar)) { alert("Töltsd ki a mezőket!"); return; }
+    try {
+      const r = await gasCall("addAdminItem", { kategoriaNev, megnevezes, ar });
+      document.getElementById("tsaMsg").innerText = r.success ? "Mentve!" : r.message;
+      if (r.success) { document.getElementById("tsaNev").value = ""; document.getElementById("tsaAr").value = ""; }
+    } catch (e) { document.getElementById("tsaMsg").innerText = e.message; }
+  }
+</script>
+</body>
+</html>
