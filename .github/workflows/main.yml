@@ -55,10 +55,16 @@ jobs:
         run: |
           python3 - <<'EOF'
           from pathlib import Path
+          import shutil
           from PIL import Image
 
           src = Path("logo.jpg")
           res_root = Path("android/app/src/main/res")
+
+          anydpi = res_root / "mipmap-anydpi-v26"
+          if anydpi.exists():
+              shutil.rmtree(anydpi)
+
           sizes = {
               "mipmap-mdpi": 48,
               "mipmap-hdpi": 72,
