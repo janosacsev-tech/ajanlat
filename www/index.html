@@ -49,7 +49,7 @@
       border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
       box-shadow: 0 3px 12px rgba(15,23,42,0.05);
     }
-    .card-title { margin: 0 0 10px 0; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .card-title { margin: 0 0 10px 0; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill { background: #f1f5f9; color: #334155; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     .fg { margin-bottom: 11px; }
     .fg label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
@@ -81,6 +81,8 @@
     .eon-badge { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: 6px; padding: 1px 6px; font-size: 10.5px; font-weight: 800; margin-right: 5px; }
     .item-edit-grid { display: grid; grid-template-columns: 1fr 80px auto; gap: 8px; align-items: center; }
     .item-edit-grid input { min-height: 38px; padding: 6px 8px; font-size: 13.5px; }
+    .tsa-edit-box { display: grid; grid-template-columns: 1fr 110px auto auto; gap: 6px; align-items: center; margin-top: 8px; }
+    .tsa-edit-box input { min-height: 38px; padding: 6px 8px; font-size: 13.5px; }
     .mini-btn { border: none; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 800; color: #fff; cursor: pointer; }
     .sum-row { display: flex; justify-content: space-between; font-size: 13.5px; line-height: 1.8; }
     .sum-total { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 17px; font-weight: 900; }
@@ -99,7 +101,10 @@
     }
     .nav-btn { border: none; background: transparent; color: var(--muted); padding: 7px 2px; font-size: 10.5px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .nav-btn.active { color: var(--blue); background: #eff6ff; }
-    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) {
+      .two-col { grid-template-columns: 1fr; }
+      .tsa-edit-box { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -199,30 +204,47 @@
     </div>
   </section>
 
-  <!-- 2. E.ON KALKULÁTOR -->
+  <!-- 2. E.ON KALKULÁTOR (BŐVÍTETT BEÁLLÍTÁSOKKAL) -->
   <section id="tab-eon" class="view">
     <div class="card">
       <h3 style="margin:0 0 10px 0; color:#b45309;">⚡ E.ON Csatlakozó &amp; HFH Kalkulátor</h3>
-      <div class="fg">
-        <label for="eonTipus">Csatlakozó típusa</label>
-        <select id="eonTipus" onchange="szamolEon()">
-          <option value="Légkábeles">Légkábeles</option>
-          <option value="Földkábeles">Földkábeles</option>
-        </select>
+      <div class="two-col">
+        <div class="fg">
+          <label for="eonTipus">Csatlakozó típusa</label>
+          <select id="eonTipus" onchange="szamolEon()">
+            <option value="Légkábeles">Légkábeles</option>
+            <option value="Földkábeles">Földkábeles</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="eonFazis">Fázisok száma</label>
+          <select id="eonFazis" onchange="szamolEon()">
+            <option value="3×1 fázis (3 fázis)">3×1 fázis (3 fázis)</option>
+            <option value="1 fázis">1 fázis</option>
+          </select>
+        </div>
       </div>
       <div class="two-col">
         <div class="fg"><label for="eonMeglevoA">Meglévő összes amper (A)</label><input type="number" id="eonMeglevoA" value="32" min="0" oninput="szamolEon()"></div>
         <div class="fg"><label for="eonIgenyeltA">Igényelt összes amper (A)</label><input type="number" id="eonIgenyeltA" value="32" min="0" oninput="szamolEon()"></div>
       </div>
+      <div class="two-col">
+        <div class="fg"><label for="eonDvdKeret">Díjmentes keret (A)</label><input type="number" id="eonDvdKeret" value="32" min="0" oninput="szamolEon()"></div>
+        <div class="fg"><label for="eonHfhAr">HFH egységár (Ft/A)</label><input type="number" id="eonHfhAr" value="4953" min="0" oninput="szamolEon()"></div>
+      </div>
       <div class="fg">
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
           <input type="checkbox" id="eonCsatDij" onchange="szamolEon()" style="width:18px; height:18px; min-height:auto;">
-          <span>Csatlakozási díj (+425 450 Ft)</span>
+          <span>Csatlakozási alapdíj hozzáadása</span>
         </label>
+      </div>
+      <div class="two-col">
+        <div class="fg"><label for="eonCsatDijOsszeg">Csatlakozási díj összege (Ft)</label><input type="number" id="eonCsatDijOsszeg" value="425450" min="0" oninput="szamolEon()"></div>
+        <div class="fg"><label for="eonMegjegyzes">Mérőhely / csatlakozás megjegyzés</label><input type="text" id="eonMegjegyzes" placeholder="Pl.: szabványosítás, szekrény..."></div>
       </div>
       <div style="background:#eff6ff; padding:12px; border-radius:10px; margin-bottom:12px; font-size:13.5px; line-height:1.7;">
         <div>Bővítés: <strong id="eonBovites">0</strong> A • Díjmentes keret: <strong id="eonKeret">32</strong> A</div>
-        <div>Fizetendő HFH (4 953 Ft/A): <strong id="eonFizAmp">0</strong> A</div>
+        <div>Fizetendő HFH: <strong id="eonFizAmp">0</strong> A (<span id="eonHfhOsszeg">0 Ft</span>)</div>
         <div style="font-size:16px; font-weight:900; color:#dc2626; margin-top:4px;">E.ON fizetendő: <span id="eonVeg">0 Ft</span></div>
       </div>
       <button type="button" class="btn btn-green" onclick="eonKosarba()">+ Hozzáadás az árajánlathoz</button>
@@ -260,15 +282,39 @@
     </div>
   </section>
 
-  <!-- 5. TÖRZSADAT -->
+  <!-- 5. TÖRZSADAT (LISTÁZÁS, SZERKESZTÉS, HOZZÁADÁS) -->
   <section id="tab-torzsadat" class="view">
     <div class="card">
       <div class="card-title"><span>Törzsadat – Új anyag felvétele</span></div>
-      <div class="fg"><label for="tsaKat">Kategória</label><select id="tsaKat"></select></div>
+      <div class="fg">
+        <label for="tsaKat">Kategória</label>
+        <select id="tsaKat" onchange="betoltTorzsadatLista()"></select>
+      </div>
       <div class="fg"><label for="tsaNev">Megnevezés</label><input type="text" id="tsaNev" placeholder="Pl.: Kábel 3x2.5"></div>
       <div class="fg"><label for="tsaAr">Egységár (Ft)</label><input type="number" id="tsaAr" placeholder="0"></div>
       <button type="button" class="btn btn-green" onclick="mentTorzsadatTetel()">Mentés a törzsadatba</button>
       <div id="tsaMsg" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Kategória meglévő tételei (<span id="tsaListaDarab">0</span>)</span>
+        <button type="button" class="mini-btn" style="background:var(--blue);" onclick="betoltTorzsadatLista()">Lista frissítése</button>
+      </div>
+      <div class="fg">
+        <label for="tsaKereso">Szűrés a listában</label>
+        <input type="text" id="tsaKereso" placeholder="Keresés megnevezés alapján..." oninput="renderTorzsadatLista()">
+      </div>
+      <div id="tsaLista"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Új kategória lap létrehozása</span></div>
+      <div class="fg">
+        <label for="ujKatNev">Új kategória neve</label>
+        <input type="text" id="ujKatNev" placeholder="Pl.: Kábeltálcák, Érintésvédelem...">
+      </div>
+      <button type="button" class="btn btn-slate" onclick="mentUjKategoria()">+ Új kategória létrehozása</button>
     </div>
   </section>
 
@@ -293,65 +339,18 @@
   const DRAFT_KEY = "android_mester_draft_v1";
   let kosar = [];
   let aktualisAnyagok = [];
+  let torzsadatElemek = [];
   let sigCanvas, sigCtx, drawing = false, signed = false;
 
-  function jsonpCall(action, params = {}, timeoutMs = 12000) {
-    return new Promise((resolve, reject) => {
-      const cbName = "__mesterCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
-      const script = document.createElement("script");
-      let done = false;
-
-      const cleanup = () => {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-        if (script && script.parentNode) script.parentNode.removeChild(script);
-      };
-
-      const timer = setTimeout(() => {
-        cleanup();
-        reject(new Error("Időtúllépés a JSONP kérésnél"));
-      }, timeoutMs);
-
-      window[cbName] = (data) => {
-        cleanup();
-        if (data && typeof data === "object" && "ok" in data) {
-          if (!data.ok) reject(new Error(data.error || "Szerverhiba"));
-          else resolve(data.result);
-        } else {
-          resolve(data);
-        }
-      };
-
-      const sep = GAS_EXEC_URL.includes("?") ? "&" : "?";
-      const qs =
-        "action=" + encodeURIComponent(action) +
-        "&params=" + encodeURIComponent(JSON.stringify(params || {})) +
-        "&callback=" + encodeURIComponent(cbName);
-
-      script.onerror = () => {
-        cleanup();
-        reject(new Error("JSONP betöltési hiba"));
-      };
-      script.src = GAS_EXEC_URL + sep + qs;
-      document.body.appendChild(script);
-    });
-  }
-
   async function gasCall(action, params = {}) {
-    try {
-      const res = await fetch(GAS_EXEC_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action, params })
-      });
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Szerverhiba");
-      return data.result;
-    } catch (postErr) {
-      return await jsonpCall(action, params);
-    }
+    const res = await fetch(GAS_EXEC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action, params })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "Szerverhiba");
+    return data.result;
   }
 
   function esc(s) {
@@ -402,7 +401,9 @@
     document.getElementById("stickyBar").classList.toggle("visible", id === "tab-ajanlat");
     if (id === "tab-naplo") betoltNaplo();
     if (id === "tab-ugyfelek") betoltProjektek();
-    if (id === "tab-torzsadat") betoltKategoriak();
+    if (id === "tab-torzsadat") {
+      betoltKategoriak().then(() => betoltTorzsadatLista());
+    }
   }
 
   function mentDraft() {
@@ -578,16 +579,27 @@
   function szamolEon() {
     const megA = Math.max(0, Number(document.getElementById("eonMeglevoA").value) || 0);
     const igA = Math.max(0, Number(document.getElementById("eonIgenyeltA").value) || 0);
+    const dvdKeretInput = Math.max(0, Number(document.getElementById("eonDvdKeret").value) || 0);
+    const hfhAr = Math.max(0, Number(document.getElementById("eonHfhAr").value) || 0);
+    const csatOsszeg = Math.max(0, Number(document.getElementById("eonCsatDijOsszeg").value) || 0);
     const bov = Math.max(0, igA - megA);
-    const keret = Math.max(32, megA);
+    const keret = Math.max(dvdKeretInput, megA);
     const fizAmp = Math.max(0, igA - keret);
-    const hfh = fizAmp * 4953;
-    const csat = document.getElementById("eonCsatDij").checked ? 425450 : 0;
+    const hfh = fizAmp * hfhAr;
+    const csat = document.getElementById("eonCsatDij").checked ? csatOsszeg : 0;
+
     document.getElementById("eonBovites").innerText = bov;
     document.getElementById("eonKeret").innerText = keret;
     document.getElementById("eonFizAmp").innerText = fizAmp;
+    document.getElementById("eonHfhOsszeg").innerText = hfh.toLocaleString("hu-HU") + " Ft";
     document.getElementById("eonVeg").innerText = (hfh + csat).toLocaleString("hu-HU") + " Ft";
-    window._eonCalc = { tipus: document.getElementById("eonTipus").value, megA, igA, bov, keret, fizAmp, hfh, csat };
+
+    window._eonCalc = {
+      tipus: document.getElementById("eonTipus").value,
+      fazis: document.getElementById("eonFazis").value,
+      megjegyzes: (document.getElementById("eonMegjegyzes").value || "").trim(),
+      megA, igA, bov, keret, fizAmp, hfhAr, hfh, csat
+    };
   }
 
   function eonKosarba() {
@@ -595,12 +607,34 @@
     const c = window._eonCalc;
     kosar = kosar.filter(x => !x.isEon);
     const base = Date.now();
-    kosar.push({ id: base, megnevezes: `E.ON (${c.tipus}): ${c.megA}A → ${c.igA}A (+${c.bov}A)`, egysagar: 0, mennyiseg: 1, osszeg: 0, isEon: true });
+    const megj = c.megjegyzes ? ` – ${c.megjegyzes}` : "";
+    kosar.push({
+      id: base,
+      megnevezes: `E.ON (${c.tipus}, ${c.fazis}): ${c.megA}A → ${c.igA}A (+${c.bov}A)${megj}`,
+      egysagar: 0,
+      mennyiseg: 1,
+      osszeg: 0,
+      isEon: true
+    });
     if (c.fizAmp > 0) {
-      kosar.push({ id: base + 1, megnevezes: `E.ON HFH (${c.fizAmp}A, ${c.keret}A felett)`, egysagar: 4953, mennyiseg: c.fizAmp, osszeg: c.hfh, isEon: true });
+      kosar.push({
+        id: base + 1,
+        megnevezes: `E.ON HFH (${c.fizAmp}A, ${c.keret}A felett)`,
+        egysagar: c.hfhAr,
+        mennyiseg: c.fizAmp,
+        osszeg: c.hfh,
+        isEon: true
+      });
     }
     if (c.csat > 0) {
-      kosar.push({ id: base + 2, megnevezes: "E.ON csatlakozási díj (Bruttó)", egysagar: 425450, mennyiseg: 1, osszeg: c.csat, isEon: true });
+      kosar.push({
+        id: base + 2,
+        megnevezes: "E.ON csatlakozási díj (Bruttó)",
+        egysagar: c.csat,
+        mennyiseg: 1,
+        osszeg: c.csat,
+        isEon: true
+      });
     }
     renderKosar();
     mentDraft();
@@ -614,23 +648,34 @@
       sel.innerHTML = '<option value="">-- Válassz mentett projektet --</option>';
       list.forEach(p => { const o = document.createElement("option"); o.value = p; o.text = p; sel.appendChild(o); });
       const lapDiv = document.getElementById("ugyfelLapLista");
-      lapDiv.innerHTML = list.map(p => `<div class="item-card" style="display:flex; justify-content:space-between; align-items:center;"><strong>${esc(p)}</strong><button type="button" class="mini-btn" style="background:var(--amber);" onclick="document.getElementById('projektLista').value='${esc(p)}'; valtTab('tab-ajanlat', document.querySelector('.nav-btn')); betoltProjekt();">Megnyit</button></div>`).join("");
+      lapDiv.innerHTML = list.map(p => `<div class="item-card" style="display:flex; justify-content:space-between; align-items:center;"><strong>${esc(p)}</strong><button type="button" class="mini-btn" style="background:var(--amber);" onclick="megnyitProjektNevvel(${JSON.stringify(p)})">Megnyit</button></div>`).join("");
     } catch (e) {}
   }
 
-  async function betoltProjekt() {
-    const nev = document.getElementById("projektLista").value;
+  async function megnyitProjektNevvel(nev) {
+    if (!nev) return;
+    valtTab("tab-ajanlat", document.querySelector(".nav-btn"));
+    document.getElementById("projektLista").value = nev;
+    await betoltProjekt(nev);
+  }
+
+  async function betoltProjekt(konkretNev = null) {
+    const nev = (typeof konkretNev === "string" && konkretNev) ? konkretNev : document.getElementById("projektLista").value;
     if (!nev) return;
     try {
       const raw = await gasCall("betoltProjektet", { ugyfelNeve: nev });
+      if (!raw) {
+        showToast("A(z) '" + nev + "' megrendelő lap nem található.", true);
+        return;
+      }
       const ad = JSON.parse(raw);
-      document.getElementById("ugyfelNev").value = ad.kliensNev || "";
+      document.getElementById("ugyfelNev").value = ad.kliensNev || nev;
       document.getElementById("munkadij").value = ad.munkadij || 0;
       document.getElementById("egyediMegjegyzes").value = ad.egyediSzoveg || "";
-      kosar = ad.anyagok || [];
+      kosar = Array.isArray(ad.anyagok) ? ad.anyagok : [];
       renderKosar();
       mentDraft();
-      showToast("Betöltve: " + ad.kliensNev);
+      showToast("Betöltve: " + (ad.kliensNev || nev));
     } catch (e) { showToast(e.message, true); }
   }
 
@@ -695,8 +740,11 @@
       const el = document.getElementById("naploLista");
       el.innerHTML = sorok.map(s => `
         <div class="card">
-          <div style="font-weight:800;">${esc(s.ugyfel)} <span class="pill">${esc(s.statusz)}</span></div>
-          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${esc(s.datum)} • ${Number(s.osszeg).toLocaleString("hu-HU")} Ft</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div style="font-weight:800;">${esc(s.ugyfel)} <span class="pill">${esc(s.statusz)}</span></div>
+            <button type="button" class="mini-btn" style="background:var(--amber);" onclick="megnyitProjektNevvel(${JSON.stringify(s.ugyfel)})">Ügyfél megnyitása</button>
+          </div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${esc(s.datum)} • ${Number(s.osszeg).toLocaleString("hu-HU")} Ft${s.iktatoszam ? " • " + esc(s.iktatoszam) : ""}</div>
         </div>
       `).join("");
     } catch (e) {}
@@ -718,6 +766,99 @@
     } catch (e) { alert(e.message); }
   }
 
+  async function betoltTorzsadatLista() {
+    const kat = document.getElementById("tsaKat").value;
+    const msgEl = document.getElementById("tsaMsg");
+    if (!kat) {
+      torzsadatElemek = [];
+      renderTorzsadatLista();
+      return;
+    }
+    try {
+      torzsadatElemek = await gasCall("getDataFromSheet", { kategoriaLapNeve: kat }) || [];
+      if (kat === document.getElementById("kategoriaValaszto").value) {
+        aktualisAnyagok = torzsadatElemek.slice();
+        szurAnyag();
+      }
+      renderTorzsadatLista();
+    } catch (e) {
+      msgEl.innerText = "Lista betöltési hiba: " + e.message;
+    }
+  }
+
+  function renderTorzsadatLista() {
+    const kat = document.getElementById("tsaKat").value;
+    const q = (document.getElementById("tsaKereso").value || "").toLowerCase().trim();
+    const el = document.getElementById("tsaLista");
+    const darabEl = document.getElementById("tsaListaDarab");
+
+    if (!kat) {
+      darabEl.innerText = "0";
+      el.innerHTML = '<div style="text-align:center; color:var(--muted); padding:12px;">Válassz kategóriát a meglévő anyagok listázásához.</div>';
+      return;
+    }
+
+    const szurt = torzsadatElemek.filter(x => String(x.megnevezes || "").toLowerCase().includes(q));
+    darabEl.innerText = String(szurt.length);
+
+    if (!szurt.length) {
+      el.innerHTML = '<div style="text-align:center; color:var(--muted); padding:12px;">Nincs megjeleníthető tétel ebben a kategóriában.</div>';
+      return;
+    }
+
+    el.innerHTML = szurt.map(item => `
+      <div class="item-card">
+        <div style="font-size:11.5px; color:var(--muted); font-weight:700;">Sor #${item.rowNum} • ${esc(kat)}</div>
+        <div class="tsa-edit-box">
+          <input type="text" id="tsa-nev-${item.rowNum}" value="${esc(item.megnevezes)}">
+          <input type="number" id="tsa-ar-${item.rowNum}" min="0" value="${Number(item.ar) || 0}">
+          <button type="button" class="mini-btn" style="background:var(--blue);" onclick="mentTorzsadatModositas(${item.rowNum})">Ment</button>
+          <button type="button" class="mini-btn" style="background:var(--red);" onclick="torolTorzsadatSor(${item.rowNum})">Töröl</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function mentTorzsadatModositas(rowNum) {
+    const kategoriaNev = document.getElementById("tsaKat").value;
+    const ujMegnevezes = document.getElementById(`tsa-nev-${rowNum}`).value.trim();
+    const ujAr = Number(document.getElementById(`tsa-ar-${rowNum}`).value);
+    const msgEl = document.getElementById("tsaMsg");
+    if (!kategoriaNev || !ujMegnevezes || isNaN(ujAr)) { alert("Hibás megnevezés vagy ár!"); return; }
+    try {
+      const r = await gasCall("updateAdminItem", { kategoriaNev, rowNum, ujMegnevezes, ujAr });
+      msgEl.innerText = r.success ? "Módosítva!" : (r.message || "Hiba");
+      if (r.success) await betoltTorzsadatLista();
+    } catch (e) { msgEl.innerText = e.message; }
+  }
+
+  async function torolTorzsadatSor(rowNum) {
+    const kategoriaNev = document.getElementById("tsaKat").value;
+    const msgEl = document.getElementById("tsaMsg");
+    if (!kategoriaNev || !confirm("Törlöd ezt a sort a törzsadatból?")) return;
+    try {
+      const r = await gasCall("deleteAdminItem", { kategoriaNev, rowNum });
+      msgEl.innerText = r.success ? "Törölve!" : (r.message || "Hiba");
+      if (r.success) await betoltTorzsadatLista();
+    } catch (e) { msgEl.innerText = e.message; }
+  }
+
+  async function mentUjKategoria() {
+    const ujKategoriaNev = document.getElementById("ujKatNev").value.trim();
+    const msgEl = document.getElementById("tsaMsg");
+    if (!ujKategoriaNev) { alert("Add meg az új kategória nevét!"); return; }
+    try {
+      const r = await gasCall("createNewCategorySheet", { ujKategoriaNev });
+      msgEl.innerText = r.success ? "Új kategória létrehozva!" : (r.message || "Hiba");
+      if (r.success) {
+        document.getElementById("ujKatNev").value = "";
+        await betoltKategoriak();
+        document.getElementById("tsaKat").value = ujKategoriaNev;
+        await betoltTorzsadatLista();
+      }
+    } catch (e) { msgEl.innerText = e.message; }
+  }
+
   async function mentTorzsadatTetel() {
     const kategoriaNev = document.getElementById("tsaKat").value;
     const megnevezes = document.getElementById("tsaNev").value.trim();
@@ -726,7 +867,11 @@
     try {
       const r = await gasCall("addAdminItem", { kategoriaNev, megnevezes, ar });
       document.getElementById("tsaMsg").innerText = r.success ? "Mentve!" : r.message;
-      if (r.success) { document.getElementById("tsaNev").value = ""; document.getElementById("tsaAr").value = ""; }
+      if (r.success) {
+        document.getElementById("tsaNev").value = "";
+        document.getElementById("tsaAr").value = "";
+        await betoltTorzsadatLista();
+      }
     } catch (e) { document.getElementById("tsaMsg").innerText = e.message; }
   }
 </script>
