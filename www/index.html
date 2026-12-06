@@ -289,21 +289,69 @@
   </nav>
 
 <script>
-  const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbxlqJvC7N0A-VmoIX9BViN8aSbizGVRb7a5N0J8mXaPp6mfng3SZOy7czXCW46niJhlSg/exec;
+  const GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbxlqJvC7N0A-VmoIX9BViN8aSbizGVRb7a5N0J8mXaPp6mfng3SZOy7czXCW46niJhlSg/exec";
   const DRAFT_KEY = "android_mester_draft_v1";
   let kosar = [];
   let aktualisAnyagok = [];
   let sigCanvas, sigCtx, drawing = false, signed = false;
 
-  async function gasCall(action, params = {}) {
-    const res = await fetch(GAS_EXEC_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action, params })
+  function jsonpCall(action, params = {}, timeoutMs = 12000) {
+    return new Promise((resolve, reject) => {
+      const cbName = "__mesterCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+      const script = document.createElement("script");
+      let done = false;
+
+      const cleanup = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (script && script.parentNode) script.parentNode.removeChild(script);
+      };
+
+      const timer = setTimeout(() => {
+        cleanup();
+        reject(new Error("Időtúllépés a JSONP kérésnél"));
+      }, timeoutMs);
+
+      window[cbName] = (data) => {
+        cleanup();
+        if (data && typeof data === "object" && "ok" in data) {
+          if (!data.ok) reject(new Error(data.error || "Szerverhiba"));
+          else resolve(data.result);
+        } else {
+          resolve(data);
+        }
+      };
+
+      const sep = GAS_EXEC_URL.includes("?") ? "&" : "?";
+      const qs =
+        "action=" + encodeURIComponent(action) +
+        "&params=" + encodeURIComponent(JSON.stringify(params || {})) +
+        "&callback=" + encodeURIComponent(cbName);
+
+      script.onerror = () => {
+        cleanup();
+        reject(new Error("JSONP betöltési hiba"));
+      };
+      script.src = GAS_EXEC_URL + sep + qs;
+      document.body.appendChild(script);
     });
-    const data = await res.json();
-    if (!data.ok) throw new Error(data.error || "Szerverhiba");
-    return data.result;
+  }
+
+  async function gasCall(action, params = {}) {
+    try {
+      const res = await fetch(GAS_EXEC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, params })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Szerverhiba");
+      return data.result;
+    } catch (postErr) {
+      return await jsonpCall(action, params);
+    }
   }
 
   function esc(s) {
