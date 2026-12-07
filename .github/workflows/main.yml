@@ -32,7 +32,7 @@ jobs:
       - name: Init Capacitor config if missing
         run: |
           if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
-            npx cap init "Mester App" "hu.acsjanos.mesterapp" --web-dir=www
+            npx cap init "Árajánlat Készítő" "hu.acsjanos.mesterapp" --web-dir=www
           fi
 
       - name: Add Android platform if missing
