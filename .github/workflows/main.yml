@@ -32,7 +32,7 @@ jobs:
       - name: Init Capacitor config if missing
         run: |
           if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
-            npx cap init "Árajánlat Készítő" "hu.acsjanos.mesterapp" --web-dir=www
+            npx cap init "Mester App" "hu.acsjanos.mesterapp" --web-dir=www
           fi
 
       - name: Add Android platform if missing
@@ -76,13 +76,6 @@ jobs:
           generate_size "mipmap-xxhdpi" 144
           generate_size "mipmap-xxxhdpi" 192
           echo "App icons generated from logo.jpg"
-
-      - name: Set Android app name
-        run: |
-          STRINGS="android/app/src/main/res/values/strings.xml"
-          if [ -f "$STRINGS" ]; then
-            sed -i 's|<string name="app_name">.*</string>|<string name="app_name">Árajánlat Készítő</string>|g' "$STRINGS"
-          fi
 
       - name: Build Debug APK
         run: cd android && ./gradlew assembleDebug
